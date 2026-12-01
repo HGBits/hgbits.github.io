@@ -2,7 +2,7 @@
 title: Direito de atribuição existe?
 date: 2026-07-11
 tags: Artigos
-updated: 2026-11-24
+updated: 2026-11-30
 development: true
 excerpt: É Importante que separemos para compreensão o que os termos "Propriedade Privada", "Propriedade Interlectual" e "Emissor Primário" significam...
 authorship: ai-assisted
@@ -98,10 +98,23 @@ A IA é como um um programador ou mesmo um escritor no início da carreira, bons
 
 
 ### Reprodução de expressões criativas protegidas.
-O que é uma expressão artistíca protegida?
+O que é uma expressão artistíca protegida?, software fechado é uma aberração da natureza.
+imagine comprar um carro e ser proibido de pinta-lo pelo fabricante ou contratar um artista passar para ele sua demanda e ele lhe entregar algo oposto ao que pediu e quando você reclamar ele falar que "a expressão artística é o que importa". o que importa é a sua demanda não as vontades e bondades dos prestadores de serviço, se você quer alterar a forma, o comportamento ou o estilo isso não interessa ao prestador. o prestador de serviço deve apenas fornecer o serviço pelo qual foi originalmente pago e não brigar com seu cliente. a história de richard stallman com a impressora é um ótimo exemplo.
+
+uma vez que o hardware é seu, é um direito seu modificar o software que roda por cima.
+uma vez que a aplicação está rodando na sua máquina e sobre seu sistema, é um direito modificar a aplicação que ali se apresenta a você. não existe pedágio para que você possa alterar algo que está sobre sua propriedade.
+
+serviços em nuvem podem te limitar, por que em nenhum momento aquilo é seu, você apenas tem um acesso.
+mas, nada lhe impede de modificar o cliente pelo qual acessa o serviço em nuvem. este é um detalhe importante, podemos ver um futuro aonde clientes nativos para serviços em nuvem poderiam está disponíveis para todos os sistenas, mantidos por IA e pessoas dedicadas.
 
 ## Como isso impacta em uma sociedade de Leis Privadas?
-Numa sociedade de leis privadas você pode ter sistemas de leis que possuem um instrumento similar ao de direitos autorais atual mas, não sendo universal. aplicável somente a aqueles que pertencem a aquele sistema juridíco. não existe nenhuma garantia em um mundo Libertário que essa será a regra pelo contrário tende a ser uma exceção.
+Numa sociedade de leis privadas você pode ter sistemas de leis que possuem um instrumento similar ao de direitos autorais atual mas, não sendo universal. aplicável somente a aqueles que pertencem a aquele sistema juridíco. não existe nenhuma garantia em um mundo Libertário que essa será a regra pelo contrário tende a ser uma exceção. A Liberdade é muito mais lucrativa.
+
+"no mundo que vivemos hoje e para aquele que ainda surgirá essa distinção é a diferença entre li
+dar com a resposabilidade de ser livre e esperar que outros esperem no final da corrida." voltando a essa ideia, vamos explicar para aonde exatamente ela nos leva. existem duas grandes situações.
+
+### As empresas não conseguiam impedir a concorrência
+
+### Licenças, padrões compartilhados ou tecnologias que podiam ser legalmente reproduzidas.
 
 Fonte: [Creative Commons](https://creativecommons.org/), [Free Software Foundation](http://fsf.org/), [Bitorrent](https://www.bittorrent.org/)
-
