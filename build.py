@@ -289,6 +289,7 @@ def markdown_to_html(md, root="", post_links=None, hard_breaks=False):
     out = []
     i = 0
     in_list = False
+    task_index = 0
     while i < len(lines):
         line = lines[i]
 
@@ -381,12 +382,26 @@ def markdown_to_html(md, root="", post_links=None, hard_breaks=False):
             out.append(f"<blockquote><p>{inline_md(' '.join(quote_lines), root, post_links)}</p></blockquote>")
             continue
 
-        # lista
+        # listas de tarefas e listas comuns
         if line.startswith("- "):
             if not in_list:
                 out.append("<ul>")
                 in_list = True
-            out.append(f"<li>{inline_md(line[2:], root, post_links)}</li>")
+            task = re.match(r"^- \\[([ xX])\\]\\s+(.*)$", line)
+            if task:
+                checked = task.group(1).lower() == "x"
+                checked_attr = " checked" if checked else ""
+                task_id = str(task_index)
+                task_index += 1
+                content = inline_md(task.group(2), root, post_links)
+                out.append(
+                    f'<li class="task-item"><label class="task-label">'
+                    f'<input class="task-checkbox" type="checkbox" '
+                    f'data-task-checkbox data-task-id="{task_id}"{checked_attr}>'
+                    f'<span>{content}</span></label></li>'
+                )
+            else:
+                out.append(f"<li>{inline_md(line[2:], root, post_links)}</li>")
             i += 1
             continue
         else:
