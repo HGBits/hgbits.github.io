@@ -248,7 +248,7 @@ O parser reconhece:
 
 - `**texto**` para **negrito**;
 - `*texto*` para *itálico*;
-- `\`código\`` (uma crase de cada lado) para código em linha;
+- Código em linha: coloque o trecho entre uma crase de abertura e outra de fechamento.
 - `[texto](URL)` para links;
 - `![texto alternativo](caminho)` para imagens.
 
