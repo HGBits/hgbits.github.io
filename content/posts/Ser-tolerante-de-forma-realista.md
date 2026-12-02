@@ -14,7 +14,7 @@ authorship: human
 Eu costumo discutir com muitas pessoas de diversos espectros políticos embora isso não seja tão aparente.
 Direita, Esquerda, Libertários, anarquistas, etc
 
-Olavo de carvalho um grande intelectual brasileiro embora eu discorde dele em certos aspectos ele dizia o seguinte "Aceitar a opinião do outros é negar a própria verdade" e de fato concordo com ele quanto a isso. Embora o Olavo tivesse uma opinião bem clara sobre divergência ideóloga e eu discorde da abordagem dele, você não precisa concordar com a idéia daquela pessoa para conviver com ela. Se você não concorda com uma visão basta não impulsionar ela, a melhor forma de boicotar uma ideia é não dar palco para ela.
+Olavo de carvalho um grande intelectual brasileiro embora eu discorde dele em certos aspectos ele dizia o seguinte "Aceitar a opinião do outros é negar a própria verdade" e de fato concordo com ele quanto a isso. Embora o Olavo tivesse uma opinião bem clara sobre divergência ideóloga e eu discorde da abordagem dele, você não precisa concordar com a idéia daquela pessoa para conviver com ela. Se você não concorda com uma visão basta não impulsionar ela, a melhor forma de boicotar uma idéia é não dar palco para ela.
 
 ## Discordância não é ignorância
 Ignorância significa rejeitar conhecimento, ora quem busca a filosofia procura conhecimento. Rejeitar uma perspectiva, uma opinião ou algo não é ignorância é discordância. As pessoas tem certa dificuldade de entender essas noções por isso é bom exemplificar elas textualmente. Quando se está em qualquer ambiente social se busca evitar conflito, a própria comunidade de computadores a qual pertenço o Linux é um ótimo exemplo disso.
