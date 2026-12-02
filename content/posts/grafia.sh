@@ -1,24 +1,18 @@
 ortografia-antiga() {
-    local config="${XDG_CONFIG_HOME:-$HOME/.config}/ortografia-antiga"
-    local personal="$config/pt_BR.dic"
-    local dict="${ORTOGRAFIA_DIC:-}"
-    local tmp="" mdir="" py="" lista=0 ia=0 status=0
+    local tmp="" py="" ia=0
     local -a arquivos=()
 
     while (($#)); do
         case "$1" in
-            -l|--lista) lista=1 ;;
             --ia|--json|--detectar) ia=1 ;;
             -h|--ajuda)
                 cat <<'AJUDA'
-Uso: ortografia-antiga [--ia|--detectar|--json|-l] [arquivo...]
-  (sem opção)       verificação interativa do Hunspell (corrige o arquivo)
-  -l, --lista       detecção histórica + verificação Hunspell, sem interação
-  --ia, --detectar  detector autônomo, sem Hunspell, com saída JSON Lines
-  --json            alias de --ia
+Uso: ortografia-antiga [--ia|--detectar|--json] [arquivo...]
+  --ia, --detectar, --json
+                    detecta grafias anteriores ao AO90 e caracteres suspeitos
+                    com saída JSON Lines, sem Hunspell ou dependências externas.
   Sem arquivo, lê a entrada padrão.
-  O modo --ia usa apenas Python 3 e não altera os arquivos.
-  ORTOGRAFIA_DIC=pt_BR,en_US  sobrescreve os dicionários Hunspell.
+  A ferramenta não corrige nem modifica os arquivos. Requer Python 3.
 AJUDA
                 return 0 ;;
             --) shift; arquivos+=("$@"); break ;;
@@ -41,7 +35,7 @@ AJUDA
         arquivos=("$tmp")
     fi
 
-    trap '[[ -n "$tmp" ]] && rm -f "$tmp"; [[ -n "$mdir" ]] && rm -rf "$mdir"; trap - RETURN' RETURN
+    trap '[[ -n "$tmp" ]] && rm -f "$tmp"; trap - RETURN' RETURN
 
     # Script Python: modo "detectar" (grafias anteriores ao Acordo) e
     # modo "mascarar" (cópia só com prosa, mesmas linhas).
@@ -54,7 +48,7 @@ from pathlib import Path
 
 # Perfil brasileiro anterior ao AO90 (base histórica: ortografia brasileira
 # consolidada após a reforma de 1971). Formato: forma AO90:forma anterior.
-# Fonte única: alimenta a detecção e o dicionário pessoal do Hunspell.
+# Fonte única da detecção.
 # Não incluir formas já abolidas no Brasil em 1971 (pára, pêlo etc.) nem
 # variantes luso-brasileiras facultativas sem uma regra brasileira inequívoca.
 PARES = """
@@ -169,20 +163,6 @@ def ler(nome):
 
 modo = sys.argv[1]
 
-if modo == "dicionario":
-    for antiga in dict.fromkeys(dict(p.split(":") for p in PARES.split()).values()):
-        print(antiga)
-    sys.exit(0)
-
-if modo == "mascarar":
-    linhas = ler(sys.argv[2])
-    if linhas is None:
-        sys.exit(2)
-    Path(sys.argv[3]).write_text(
-        "\n".join(mascarar_linhas(linhas)) + "\n", encoding="utf-8"
-    )
-    sys.exit(0)
-
 json_mode = modo == "detectar-json"
 achou = False
 for nome in sys.argv[2:]:
@@ -235,76 +215,6 @@ for nome in sys.argv[2:]:
 sys.exit(1 if achou else 0)
 PY
 
-    # Modo autônomo para agentes: não inicializa configuração nem chama Hunspell.
-    if ((ia)); then
-        "$py3" -c "$py" detectar-json "${arquivos[@]}"
-        return $?
-    fi
-
-    if ! command -v hunspell >/dev/null 2>&1; then
-        printf 'Erro: Hunspell não está instalado.\n' >&2
-        return 1
-    fi
-
-    mkdir -p "$config"
-
-    # Jargão técnico (hardening, firewall, kernel...) é inglês: usa pt_BR + en_US
-    # quando o dicionário inglês existe. Sobrescreva com ORTOGRAFIA_DIC.
-    if [[ -z "$dict" ]]; then
-        dict="pt_BR"
-        if hunspell -D </dev/null 2>&1 | grep -qE '/en_US$'; then
-            dict="pt_BR,en_US"
-        fi
-    fi
-
-    [[ -f "$personal" ]] || : > "$personal"
-    sed -i '1{/^[0-9]\+$/d}' "$personal"
-
-    local -a chaves=(
-        title date excerpt tags authorship updated
-        classification development revision layout draft slug ai-assisted
-        NixOS Nix nixpkgs systemd nftables iptables WireGuard Tor
-        GrapheneOS LineageOS Btrfs LUKS LVM Hyprland Wayland Xlibre
-        Flatpak AppImage AUR GPG sbctl Snapper zram Codeberg Forgejo
-        Proton ProtonMail Bash sudo doas AppArmor SELinux seccomp
-        namespaces sandbox firewall cypherpunk cypherpunks libertarianismo
-        Fhoer Turguniev Bitcoinheiros Slackjeff Rikerlinux Lunduke Safesrc
-        Ancapsu Safatle Kogos Akita Bolsonaro bolsonarista bolsonaristas
-        gadoalismo gadoalista gadoalistas
-    )
-    local chave
-    for chave in "${chaves[@]}"; do
-        grep -qxF -- "$chave" "$personal" || printf '%s\n' "$chave" >> "$personal"
-    done
-
-    # Aceita no Hunspell todas as formas históricas da tabela acima (idempotente).
-    "$py3" -c "$py" dicionario | grep -vxFf "$personal" >> "$personal"
-
-    # Detecta formas do AO90 que possuem uma forma brasileira anterior conhecida.
-    "$py3" -c "$py" detectar "${arquivos[@]}" || status=1
-
-    printf '\n--- Verificação ortográfica ---\n'
-    if ((lista)); then
-        local f m linha i=0
-        mdir="$(mktemp -d)"
-        for f in "${arquivos[@]}"; do
-            m="$mdir/$((i++))-$(basename -- "$f")"
-            "$py3" -c "$py" mascarar "$f" "$m" || continue
-            while IFS= read -r linha; do
-                status=1
-                linha="${linha/#"$m"/$f}"
-                # "arq:5: Locate: erro | Try: sugestão" -> "arq:5: erro -> sugestão"
-                if [[ $linha =~ ^(.*:[0-9]+:)\ Locate:\ (.*)\ \|\ Try:\ ?(.*)$ ]]; then
-                    printf '%s %s -> %s\n' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]:-?}"
-                elif [[ $linha =~ ^(.*:[0-9]+:)\ Locate:\ (.*)$ ]]; then
-                    printf '%s %s -> ?\n' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
-                else
-                    printf '%s\n' "$linha"
-                fi
-            done < <(hunspell -i utf-8 -u3 -d "$dict" -p "$personal" "$m" 2> >(grep -v "iconv" >&2))
-        done
-        return "$status"
-    fi
-
-    hunspell -d "$dict" -p "$personal" "${arquivos[@]}"
+    # Único modo: saída estruturada para consumo por agentes de IA.
+    "$py3" -c "$py" detectar-json "${arquivos[@]}"
 }
