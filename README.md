@@ -40,8 +40,8 @@ O front matter é um bloco opcional no início de cada arquivo Markdown, delimit
 | `updated` | Não | Data da última revisão no formato `AAAA-MM-DD`. Quando preenchida, é exibida no cabeçalho do post como “Atualizado em”; não altera a ordenação nem a data original do RSS. |
 | `excerpt` | Não | Resumo curto exibido na listagem inicial e usado nas descrições de metadados/compartilhamento. Se omitido, fica vazio. |
 | `tags` | Não | Lista de tags separadas por vírgulas. Cada tag gera links e uma página própria. |
-| `classification` | Não | Classificação de conteúdo. `18+` e `adult` restringem o carregamento do corpo até a confirmação e exibem o selo `+18`; `14+` e `teen` exibem somente o selo `+14`, sem bloqueio. |
-| `breaks` | Não | `true` preserva cada quebra de linha do parágrafo como `<br>` (útil para versos e diário). Posts com a tag `Poesia` já têm esse comportamento automaticamente. Sem isso, linhas consecutivas são unidas num parágrafo, como no Markdown comum. Em qualquer post, uma linha terminada em dois espaços ou em `\` também gera `<br>`. |
+| `classification` | Não | Classificação de conteúdo. `18+` e `adult` restringem o carregamento do corpo até a confirmação e exibem o selo `+18`; `+14`, `14+` e `teen` exibem somente o selo `+14`, sem bloqueio. |
+| `breaks` | Não | `true`, `1`, `yes` ou `sim` preservam cada quebra de linha do parágrafo como `<br>` (útil para versos e diário). Posts com a tag `Poesia` já têm esse comportamento automaticamente. Sem isso, linhas consecutivas são unidas num parágrafo, como no Markdown comum. Em qualquer post, uma linha terminada em dois espaços ou em `\` também gera `<br>`. |
 | `authorship` | Não | Origem da produção editorial. Aceita `human`, `ai-assisted` ou `ai-generated`; exibe um selo no post e nas listagens. |
 | `development` | Não | Quando definido como `true`, exibe o selo “Em desenvolvimento” no cabeçalho do post e nas listagens. Outros valores não ativam o selo. |
 
@@ -198,11 +198,11 @@ O conversor em `build.py` implementa um subconjunto pequeno de Markdown, sem bib
 | Sintaxe | Resultado |
 | --- | --- |
 | `# Título` | Título de seção renderizado como `h2`, mas excluído do sumário automático. O `h1` já é usado pelo título da publicação. |
-| `## Título` | Seção `h2), incluída no sumário quando há pelo menos dois títulos reconhecidos. |
-| `### Título` | Subseção `h3), incluída no sumário quando há pelo menos dois títulos reconhecidos. |
+| `## Título` | Seção `h2`, incluída no sumário quando há pelo menos dois títulos reconhecidos. |
+| `### Título` | Subseção `h3`, incluída no sumário quando há pelo menos dois títulos reconhecidos. |
 | `- Item` | Lista não ordenada. |
 | `> Texto` | Citação em bloco. Linhas consecutivas iniciadas por `> ` são reunidas em um parágrafo. |
-| Linha iniciada por três crases (```) | Bloco de código até a próxima linha que também começa com três crases. |
+| Linha iniciada pelo delimitador de três crases | Bloco de código até a próxima linha que também começa com esse delimitador. |
 | Tabela com cabeçalho, separador e linhas | Tabela HTML com rolagem horizontal quando necessário. |
 | Parágrafos separados por linha em branco | Parágrafos HTML. Linhas consecutivas dentro do mesmo parágrafo são unidas por espaços, salvo regras de quebra descritas abaixo. |
 
