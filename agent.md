@@ -54,6 +54,34 @@ When changing site generation or presentation, run the build and inspect the rel
 
 The generator is designed to use only the Python standard library. Do not claim a change was tested unless the command was actually run and its result checked. If execution is unavailable, say so clearly and describe the checks that remain.
 
+## Portuguese spelling checks
+
+When reviewing or editing Portuguese prose in `content/posts/`, use the repository's `grafia.sh` detector as a supplementary check for historical Brazilian spellings and suspicious Unicode characters.
+
+Run it from the repository root with Bash:
+
+```bash
+source content/posts/grafia.sh
+ortografia-antiga --ia caminho/do/post.md
+```
+
+You can also pipe text through standard input:
+
+```bash
+cat caminho/do/post.md | ortografia-antiga --ia
+```
+
+Operational rules:
+
+- The script requires Bash and Python 3. It has no Hunspell dependency.
+- It is a detector for AI workflows. It emits one JSON object per finding (JSON Lines) and never edits or corrects files.
+- A finding with `tipo: "grafia_anterior"` reports an AO90 form and its known pre-AO90 Brazilian equivalent. A finding with `tipo: "caractere_suspeito"` reports a non-Latin-1 letter or combining mark that deserves inspection.
+- Exit status `0` means no findings; `1` means at least one finding was emitted. Do not interpret status `1` alone as a fatal execution error.
+- Review each result in context. The historical spelling is informational, not an instruction to convert the text. Preserve the author's intended orthographic standard unless the user explicitly requests a change.
+- Do not replace words mechanically. Check proper names, quotations, titles, technical terms, and context before proposing any correction.
+- Run the detector on the actual Markdown source being reviewed, preferably after edits, and report relevant findings or explain why a flagged form was retained.
+- The script deliberately ignores front matter fields, code blocks, inline code, URLs, link targets, and HTML-like tags. It is a targeted spelling aid, not a grammar checker or a complete Unicode security scanner.
+
 ## Content and licensing
 
 - The blog's prose is documented in `README.md` as CC BY 4.0.
