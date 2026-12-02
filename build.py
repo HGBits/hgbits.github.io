@@ -387,7 +387,7 @@ def markdown_to_html(md, root="", post_links=None, hard_breaks=False):
             if not in_list:
                 out.append("<ul>")
                 in_list = True
-            task = re.match(r"^- \\[([ xX])\\]\\s+(.*)$", line)
+            task = re.match(r"^- \[([ xX])\]\s+(.*)$", line)
             if task:
                 checked = task.group(1).lower() == "x"
                 checked_attr = " checked" if checked else ""
