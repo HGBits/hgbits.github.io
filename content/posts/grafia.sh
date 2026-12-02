@@ -1,10 +1,10 @@
 ortografia-antiga() {
-    local tmp="" py="" ia=0
+    local tmp="" py=""
     local -a arquivos=()
 
     while (($#)); do
         case "$1" in
-            --ia|--json|--detectar) ia=1 ;;
+            --ia|--json|--detectar) ;;
             -h|--ajuda)
                 cat <<'AJUDA'
 Uso: ortografia-antiga [--ia|--detectar|--json] [arquivo...]
@@ -37,8 +37,8 @@ AJUDA
 
     trap '[[ -n "$tmp" ]] && rm -f "$tmp"; trap - RETURN' RETURN
 
-    # Script Python: modo "detectar" (grafias anteriores ao Acordo) e
-    # modo "mascarar" (cópia só com prosa, mesmas linhas).
+    # Detector Python: identifica grafias históricas e caracteres suspeitos,
+    # ignorando front matter, código, URLs e marcação.
     read -r -d '' py <<'PY' || true
 import json
 import re
