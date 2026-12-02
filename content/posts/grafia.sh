@@ -46,6 +46,7 @@ AJUDA
     # Script Python: modo "detectar" (grafias anteriores ao Acordo) e
     # modo "mascarar" (cópia só com prosa, mesmas linhas).
     read -r -d '' py <<'PY' || true
+import json
 import re
 import sys
 import unicodedata
@@ -252,62 +253,6 @@ PY
     if [[ -z "$dict" ]]; then
         dict="pt_BR"
         if hunspell -D </dev/null 2>&1 | grep -qE '/en_US$'; then
-            dict="pt_BR,en_US"
-        fi
-    fi
-
-    [[ -f "$personal" ]] || : > "$personal"
-    sed -i '1{/^[0-9]\+$/d}' "$personal"
-
-    local -a chaves=(
-        title date excerpt tags authorship updated
-        classification development revision layout draft slug ai-assisted
-        NixOS Nix nixpkgs systemd nftables iptables WireGuard Tor
-        GrapheneOS LineageOS Btrfs LUKS LVM Hyprland Wayland Xlibre
-        Flatpak AppImage AUR GPG sbctl Snapper zram Codeberg Forgejo
-        Proton ProtonMail Bash sudo doas AppArmor SELinux seccomp
-        namespaces sandbox firewall cypherpunk cypherpunks libertarianismo
-        Fhoer Turguniev Bitcoinheiros Slackjeff Rikerlinux Lunduke Safesrc
-        Ancapsu Safatle Kogos Akita Bolsonaro bolsonarista bolsonaristas
-        gadoalismo gadoalista gadoalistas
-    )
-    local chave
-    for chave in "${chaves[@]}"; do
-        grep -qxF -- "$chave" "$personal" || printf '%s\n' "$chave" >> "$personal"
-    done
-
-    # Aceita no Hunspell todas as formas históricas da tabela acima (idempotente).
-    "$py3" -c "$py" dicionario | grep -vxFf "$personal" >> "$personal"
-
-    # Detecta formas do AO90 que possuem uma forma brasileira anterior conhecida.
-    "$py3" -c "$py" detectar "${arquivos[@]}" || status=1
-
-    printf '\n--- Verificação ortográfica ---\n'
-    if ((lista)); then
-        local f m linha i=0
-        mdir="$(mktemp -d)"
-        for f in "${arquivos[@]}"; do
-            m="$mdir/$((i++))-$(basename -- "$f")"
-            "$py3" -c "$py" mascarar "$f" "$m" || continue
-            while IFS= read -r linha; do
-                status=1
-                linha="${linha/#"$m"/$f}"
-                # "arq:5: Locate: erro | Try: sugestão" -> "arq:5: erro -> sugestão"
-                if [[ $linha =~ ^(.*:[0-9]+:)\ Locate:\ (.*)\ \|\ Try:\ ?(.*)$ ]]; then
-                    printf '%s %s -> %s\n' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]:-?}"
-                elif [[ $linha =~ ^(.*:[0-9]+:)\ Locate:\ (.*)$ ]]; then
-                    printf '%s %s -> ?\n' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
-                else
-                    printf '%s\n' "$linha"
-                fi
-            done < <(hunspell -i utf-8 -u3 -d "$dict" -p "$personal" "$m" 2> >(grep -v "iconv" >&2))
-        done
-        return "$status"
-    fi
-
-    hunspell -d "$dict" -p "$personal" "${arquivos[@]}"
-}
-; then
             dict="pt_BR,en_US"
         fi
     fi
