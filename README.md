@@ -43,6 +43,7 @@ O front matter é um bloco opcional no início de cada arquivo Markdown, delimit
 | `classification` | Não | Classificação de conteúdo. `18+` e `adult` restringem o carregamento do corpo até a confirmação e exibem o selo `+18`; `14+` e `teen` exibem somente o selo `+14`, sem bloqueio. |
 | `breaks` | Não | `true` preserva cada quebra de linha do parágrafo como `<br>` (útil para versos e diário). Posts com a tag `Poesia` já têm esse comportamento automaticamente. Sem isso, linhas consecutivas são unidas num parágrafo, como no Markdown comum. Em qualquer post, uma linha terminada em dois espaços ou em `\` também gera `<br>`. |
 | `authorship` | Não | Origem da produção editorial. Aceita `human`, `ai-assisted` ou `ai-generated`; exibe um selo no post e nas listagens. |
+| `development` | Não | Quando definido como `true`, exibe o selo “Em desenvolvimento” no cabeçalho do post e nas listagens. Outros valores não ativam o selo. |
 
 Todos os campos são opcionais para o parser. Na prática, recomenda-se informar pelo menos `title`, `date` e `excerpt` para que a publicação apareça corretamente identificada e contextualizada.
 
@@ -108,7 +109,7 @@ O campo `classification` é opcional. Os valores abaixo, sem distinção entre m
 - `18+`
 - `adult`
 
-Os valores `14+` e `teen` são classificações exclusivamente visuais e equivalentes: exibem o selo `+14` na listagem inicial, sem bloqueio de leitura.
+Os valores `+14`, `14+` e `teen` são classificações exclusivamente visuais e equivalentes: exibem o selo `+14` no cabeçalho do post e nas listagens, sem bloqueio de leitura.
 
 Qualquer outro valor, inclusive `public` ou a ausência do campo, não restringe nada nem exibe selo.
 
@@ -187,6 +188,97 @@ O marcador é substituído pelo sumário no local indicado. Apenas a primeira oc
 - Subseções `###` aparecem recuadas em relação às seções principais.
 
 O sumário é HTML estático gerado durante a execução de `build.py`. Não depende de JavaScript, bibliotecas externas ou requisições em tempo de leitura. Sua apresentação e o controle de abrir/fechar são definidos pelo CSS do site.
+
+## Sintaxe Markdown reconhecida pelo parser
+
+O conversor em `build.py` implementa um subconjunto pequeno de Markdown, sem bibliotecas externas. Ele não é um parser CommonMark nem um parser Markdown completo. Use as construções abaixo, que correspondem ao comportamento efetivamente implementado.
+
+### Blocos
+
+| Sintaxe | Resultado |
+| --- | --- |
+| `# Título` | Título de seção renderizado como `h2`, mas excluído do sumário automático. O `h1` já é usado pelo título da publicação. |
+| `## Título` | Seção `h2), incluída no sumário quando há pelo menos dois títulos reconhecidos. |
+| `### Título` | Subseção `h3), incluída no sumário quando há pelo menos dois títulos reconhecidos. |
+| `- Item` | Lista não ordenada. |
+| `> Texto` | Citação em bloco. Linhas consecutivas iniciadas por `> ` são reunidas em um parágrafo. |
+| Linha iniciada por três crases (```) | Bloco de código até a próxima linha que também começa com três crases. |
+| Tabela com cabeçalho, separador e linhas | Tabela HTML com rolagem horizontal quando necessário. |
+| Parágrafos separados por linha em branco | Parágrafos HTML. Linhas consecutivas dentro do mesmo parágrafo são unidas por espaços, salvo regras de quebra descritas abaixo. |
+
+Títulos `####` ou mais profundos, listas ordenadas (`1.`), listas aninhadas, listas de definição, linhas horizontais (`---`) e HTML escrito diretamente no Markdown não têm suporte específico. Não conte com o comportamento de outros parsers Markdown para essas construções.
+
+### Listas de tarefas interativas
+
+Use a sintaxe de task list:
+
+```markdown
+- [ ] Tarefa ainda pendente
+- [x] Tarefa concluída
+- [ ] Outra tarefa
+```
+
+O marcador precisa estar no início do item, com hífen, espaço e `[ ]` ou `[x]`. O gerador cria caixas de seleção HTML reais. O JavaScript do site salva o estado no `localStorage` do navegador, usando o caminho da publicação como chave:
+
+- Marcar ou desmarcar uma tarefa atualiza o estado imediatamente.
+- O progresso permanece no mesmo navegador e perfil, inclusive após fechar a página.
+- O estado não é enviado ao servidor nem sincronizado entre dispositivos.
+- Limpar os dados do site/navegador remove o progresso salvo.
+- Sem JavaScript ou com armazenamento local bloqueado, as caixas continuam interativas durante a visita, mas não há persistência.
+- Os identificadores são sequenciais na ordem em que as tarefas aparecem. Evite reordenar ou inserir tarefas no meio de uma lista já utilizada, pois isso pode associar estados antigos a itens diferentes.
+
+A sintaxe de tarefas é reconhecida em listas com hífen no nível superior. Não há suporte a tarefas aninhadas.
+
+### Tabelas
+
+Tabelas usam barras verticais (`|`) e uma linha separadora com pelo menos dois hífens por coluna:
+
+```markdown
+| Recurso | Estado | Prioridade |
+| --- | :---: | ---: |
+| Firewall | Ativo | 1 |
+| Backup | Pendente | 2 |
+```
+
+Os dois-pontos na linha separadora controlam o alinhamento: `:---` à esquerda, `:---:` centralizado e `---:` à direita. Sem dois-pontos, o alinhamento padrão é à esquerda. O parser espera uma tabela simples em uma linha por célula; não oferece suporte a células multilinha ou a barras verticais escapadas dentro do conteúdo.
+
+### Formatação em linha
+
+O parser reconhece:
+
+- `**texto**` para **negrito**;
+- `*texto*` para *itálico*;
+- `\`código\`` (uma crase de cada lado) para código em linha;
+- `[texto](URL)` para links;
+- `![texto alternativo](caminho)` para imagens.
+
+Links relativos que apontam para o nome de um arquivo de post com extensão `.md` são convertidos para a página HTML correspondente quando o arquivo de destino existe em `content/posts/`. O nome do arquivo é usado para localizar o post; parâmetros de consulta e fragmentos do link são preservados. Links externos e caminhos que não correspondem a um post permanecem como foram escritos.
+
+O parser não implementa tachado, notas de rodapé, links por referência, autolinks automáticos, HTML inline, escapes completos de Markdown ou a sintaxe de ênfase aninhada do CommonMark. A formatação é baseada em expressões regulares, portanto prefira construções simples e não misture marcação dentro de código em linha.
+
+### Quebras de linha
+
+Por padrão, uma quebra simples no arquivo Markdown não cria uma nova linha visual: as linhas são unidas dentro do mesmo parágrafo. Há três formas de forçar uma quebra (`<br>`):
+
+1. Definir `breaks: true` no front matter. O parser também aceita `1`, `yes` e `sim` como valores equivalentes.
+2. Usar a tag `Poesia`, que ativa o mesmo comportamento automaticamente.
+3. Terminar uma linha com dois espaços ou uma barra invertida.
+
+A quebra explícita vale dentro do parágrafo; uma linha em branco continua iniciando um novo parágrafo.
+
+### Imagens e licenças
+
+Além da legenda comum descrita na seção “Imagens”, o título da imagem pode identificar algumas licenças reconhecidas pelo gerador. Use um dos valores abaixo no título da imagem:
+
+- `CC BY 4.0` ou `CC-BY-4.0`;
+- `CC BY-SA 4.0` ou `CC-BY-SA-4.0`;
+- `CC BY-NC 4.0` ou `CC-BY-NC-4.0`;
+- `CC0 1.0` ou `CC0-1.0`;
+- `GPL-3.0`.
+
+Quando reconhecido, o título é convertido em uma identificação de licença com link para o texto da licença, em vez de ser exibido como legenda comum. Em imagens isoladas, títulos não reconhecidos são exibidos como legendas. Em imagens em linha, títulos não reconhecidos não são exibidos.
+
+Blocos de código cercados por três crases são ignorados na coleta de imagens da galeria e na identificação da capa. A identificação da capa exige que a imagem esteja sozinha na linha e use exatamente o texto alternativo `Capa do Post`.
 
 ## Imagens
 
