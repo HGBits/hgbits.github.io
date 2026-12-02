@@ -7,7 +7,8 @@ ortografia-antiga() {
 
     while (($#)); do
         case "$1" in
-            -l|--lista) lista=1 ;;\n            --ia|--json|--detectar) ia=1 ;;
+            -l|--lista) lista=1 ;;
+            --ia|--json|--detectar) ia=1 ;;
             -h|--ajuda)
                 cat <<'AJUDA'
 Uso: ortografia-antiga [--ia|--detectar|--json|-l] [arquivo...]
