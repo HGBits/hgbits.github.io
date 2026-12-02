@@ -1332,3 +1332,31 @@ p, li, figcaption, .colophon,
 @media (max-width: 360px) {
   .nav-sections-icon { width: 29px; height: 29px; }
 }
+
+
+/* ---------- listas de tarefas Markdown ---------- */
+.task-item { list-style: none; margin: .35rem 0; }
+.task-label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .65rem;
+  cursor: pointer;
+}
+.task-checkbox {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: .28rem 0 0;
+  accent-color: var(--yellow);
+  cursor: pointer;
+}
+.task-checkbox:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+}
+.task-checkbox:checked + span {
+  color: var(--fg-dim);
+  text-decoration: line-through;
+  text-decoration-color: var(--blue-dim);
+}
+.task-label > span { min-width: 0; }
