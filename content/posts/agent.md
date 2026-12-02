@@ -169,3 +169,35 @@ Verifique:
 - A revisão corrigiu problemas reais sem deixar o texto artificial?
 
 Se o pedido for ambíguo, faça a menor alteração segura e explique o que ficou pendente. Se for solicitada apenas uma análise, não altere o arquivo: apresente observações e sugestões separadamente.
+
+
+## 10. Detector ortográfico para revisão por IA
+
+Use `content/posts/grafia.sh` como verificação complementar sempre que revisar ou editar prosa em português. A ferramenta identifica grafias do AO90 que possuem equivalentes brasileiros anteriores ao Acordo e caracteres Unicode suspeitos.
+
+A execução deve ser feita com Bash, a partir da raiz do repositório:
+
+```bash
+source content/posts/grafia.sh
+ortografia-antiga --ia caminho/do/post.md
+```
+
+Também aceita entrada padrão:
+
+```bash
+cat caminho/do/post.md | ortografia-antiga --ia
+```
+
+Regras de uso:
+
+- Requer apenas Bash e Python 3; não depende de Hunspell.
+- Emite JSON Lines: cada ocorrência é um objeto JSON independente.
+- `tipo: "grafia_anterior"` informa a forma atual e a forma brasileira anterior conhecida.
+- `tipo: "caractere_suspeito"` aponta letras fora do Latin-1 ou marcas combinantes que precisam ser inspecionadas.
+- Código de saída `0` significa nenhuma ocorrência; `1` significa que houve ocorrências. Não trate esse último código, por si só, como falha de execução.
+- A ferramenta não corrige nem modifica o arquivo. A IA deve interpretar os resultados e decidir se há algo a corrigir.
+- Não converta automaticamente a ortografia AO90 para a anterior. A forma antiga é uma informação histórica; só altere o texto quando isso corresponder ao padrão solicitado pelo autor.
+- Confira o contexto de nomes próprios, citações, títulos, termos técnicos e palavras potencialmente ambíguas antes de sugerir qualquer mudança.
+- Execute a verificação depois das alterações editoriais e considere os resultados na revisão final. Se mantiver uma ocorrência intencional, não a altere apenas para eliminar o alerta.
+- O detector ignora front matter, blocos e trechos de código, URLs, destinos de links e tags HTML. Ele não é corretor gramatical nem scanner completo de segurança Unicode.
+
