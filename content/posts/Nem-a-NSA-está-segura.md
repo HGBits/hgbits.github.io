@@ -70,7 +70,7 @@ Um levantamento citado pela CoinDesk ilustra a dimensão dessa mudança. Um grup
 
 Não estamos falando apenas de ferramentas que escrevem funções ou completam trechos de código. Estamos falando de sistemas que alteram o equilíbrio entre quem procura falhas e quem tenta corrigi-las.
 
-E isso traz uma consequência desconfortável para o desenvolvimento de software.
+E isso traz uma conseqüência desconfortável para o desenvolvimento de software.
 
 Produzir código ficou mais rápido. Isso não significa que produzir software seguro também ficou.
 
@@ -96,7 +96,7 @@ A IA não vai tornar todo software inseguro, assim como o código aberto não to
 
 E talvez seja justamente essa velocidade que deveríamos observar com mais atenção.
 
-Afinal, se uma atualização consegue derrubar parte de uma infraestrutura da NSA e uma configuração consegue transformar conexões anônimas em conexões privilegiadas dentro de milhares de nós, talvez seja hora de abandonar a ideia de que existem sistemas impossíveis de quebrar.
+Afinal, se uma atualização consegue derrubar parte de uma infraestrutura da NSA e uma configuração consegue transformar conexões anônimas em conexões privilegiadas dentro de milhares de nós, talvez seja hora de abandonar a idéia de que existem sistemas impossíveis de quebrar.
 
 **Não existe software invulnerável. Existe software que ainda não teve sua próxima falha descoberta.**
 
