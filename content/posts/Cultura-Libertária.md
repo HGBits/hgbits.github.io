@@ -2,7 +2,7 @@
 title: Uma Questão da Cultura Libertária
 date: 2026-11-13
 tags: Notícias
-excerpt: Uma reflexão sobre os caminhos possíveis para o Anarcocapitalismo, os limites do gradualismo político e a importância da transformação cultural e intelectual. Entre pragmatismo, voluntarismo e princípios libertários, discuto como construir uma sociedade mais livre sem abandonar os ideais ou cair nas contradições da política tradicional.
+excerpt: Uma reflexão sobre os caminhos possíveis para o Anarco capitalismo, os limites do gradualismo político e a importância da transformação cultural e intelectual. Entre pragmatismo, voluntarismo e princípios libertários, discuto como construir uma sociedade mais livre sem abandonar os ideais ou cair nas contradições da política tradicional.
 updated:
 authorship: human
 ---
@@ -14,11 +14,11 @@ authorship: human
 "O Gradualismo para a política é o primeiro passo de um libertário para a ruína..." não há frase que possa ser mais objetiva e menos carregada de significado do que está, dita por mim inúmeras vezes. nunca expliquei em detalhes o significado completo dela, nesta publicação você entenderá eu espero o seu significado, o esforço intelectual para não ser um gradualista e ao mesmo tempo não cair num moralismo purista fajuto é gigantesco e precisa ser de fato desta forma, o princípio de tudo é entender que existe um pluralismo de posições aceitáveis.
 
 ## Neutralidade e pluralismo político
-[Refutação da anti-neutralidade](https://www.youtube.com/watch?v=rZekFoV3D88&t=32s), Ser neutro em qualquer contexto político ou não é uma prerrogativa universal, qualquer um que almeje forçar alguém a escolher um lado é um péssimo interlectual, O argumento pela emergência ou pela impossibilidade de não se posicionar é uma farsa. Não existe nada que justifique-o como tal.
+[Refutação da anti-neutralidade](https://www.youtube.com/watch?v=rZekFoV3D88&t=32s), Ser neutro em qualquer contexto político ou não é uma prerrogativa universal, qualquer um que almeje forçar alguém a escolher um lado é um péssimo intelectual, O argumento pela emergência ou pela impossibilidade de não se posicionar é uma farsa. Não existe nada que justifique-o como tal.
 
 > "Quem somos nós para dizer aos outros o que eles podem ou não podem fazer?"(John Locke)
 
-"O Estado só é capaz de criar limitantes para o mercado e o desenvolvimento civilizacional, O Estado é apenas um parasita da sociedade." "Estatistas são parasitas e eles odeiam a ideia do homem ser livre do Estado, para eles a posição adequada aos indivíduos é serem ferramentas para um senso coletivista." "A Força e apenas a força pode mover o peso do grande Estado, ao seu custo é claro." Todas essas frases são verdades absolutas em seu devido contexto de entendimento, eu espero que ao final deste artigo você possa as apreciar de uma forma completamente diferente de um mesmo jeito que eu.
+"O Estado só é capaz de criar limitantes para o mercado e o desenvolvimento civilizacional, O Estado é apenas um parasita da sociedade." "Estatistas são parasitas e eles odeiam a idéia do homem ser livre do Estado, para eles a posição adequada aos indivíduos é serem ferramentas para um senso coletivista." "A Força e apenas a força pode mover o peso do grande Estado, ao seu custo é claro." Todas essas frases são verdades absolutas em seu devido contexto de entendimento, eu espero que ao final deste artigo você possa as apreciar de uma forma completamente diferente de um mesmo jeito que eu.
 
 ## A modernidade e suas contradições
 A Graça do mundo moderno, Contato a serviços de emergência, Filmes como: V de vingança, Star Wars, Clube da Luta e Psicopata americano, Jogos Incríveis entre eles: Skyrim, Bloodborne, The Last of Us e Prototype, mesmo até os autores Libertários foram influenciados pela modernidade é por estas coisas que não consigo aceitar quem critica o mundo moderno sem reconhecer o lado bom dele.
@@ -39,11 +39,11 @@ Mas, aproveitar os momentos políticos para causar mudanças que possam afetar o
 Influenciando a sociedade a partir dos bastidores.
 
 Isso requer escritores, músicos, acadêmicos etc.
-Não precisam ser muitos, apenas estarem nos lugares certos e levando pouco a pouco as ideias.
-"Ideias e somentes ideias podem iluminar a escuridão"
+Não precisam ser muitos, apenas estarem nos lugares certos e levando pouco a pouco as idéias.
+"Idéias e somentes idéias podem iluminar a escuridão"
 
 Essa é a única coisa aceitável que um libertário pode fazer para tentar alcançar o ancapistão seguindo o princípio do voluntarismo. o que precisamos da direita é influencia-los para o liberalismo clássico ao invés de um liberalismo social.
-Se isso pode ser feito facilmente eu não sei mas, deixo aqui as bases da ideia.
+Se isso pode ser feito facilmente eu não sei mas, deixo aqui as bases da idéia.
 
 ## O perigo do aceleracionismo político
 uma coisa que quero trazer aqui para que observem com receio.
@@ -54,13 +54,13 @@ se querem acabar como cuba vocês tem todo o direito só não façam isso em nom
 ## A manutenção não é adesão
 Um libertário pode fazer duas coisas, não votar ou votar pela manutenção do pasto.
 A primeira é pelo aspecto do purismo e a segunda por princípio econômico e social.
-Não defenda nenhum político em específico, defenda ideias. Pessoas vem e vão, ideias ficam.
+Não defenda nenhum político em específico, defenda idéias. Pessoas vem e vão, idéias ficam.
 
-Quem optar por essa via precisa estar nela por suas ideias. Só assim poderá ser considerado libertário.
+Quem optar por essa via precisa estar nela por suas idéias. Só assim poderá ser considerado libertário.
 A Via do Ancapistão pelo colapso do Estado é viável se não de forma artificial ela precisa ocorrer pelo cansaço da Estrutura de Estado, um limite entre as pessoas.
 
 ### A diferença entre participação e aparelhamento político
-Não se misturar com a política não significa isentar-se absolutamente dela. Ou seja, agir e interagir diretamente com a política é vedado, mas defender princípios econômicos e ideias não. Tanto a direita quanto a esquerda vão ferrar tudo da mesma forma. e a escolha entre não fazer nada e manter o pasto são ambas posições aceitáveis. Não de um ponto de vista ideológico mas, de uma perspectiva econômica e ideária, ideologicamente na perspectiva libertária é puramente manutenção não é uma ação, nem precisa ser, é uma decisão de indivíduos pela não piora econômica e imposição de ideias que contradizem muito mais profundamente com o libertárianismo, Não é uma escolha de menos pior.
+Não se misturar com a política não significa isentar-se absolutamente dela. Ou seja, agir e interagir diretamente com a política é vedado, mas defender princípios econômicos e idéias não. Tanto a direita quanto a esquerda vão ferrar tudo da mesma forma. e a escolha entre não fazer nada e manter o pasto são ambas posições aceitáveis. Não de um ponto de vista ideológico mas, de uma perspectiva econômica e ideária, ideologicamente na perspectiva libertária é puramente manutenção não é uma ação, nem precisa ser, é uma decisão de indivíduos pela não piora econômica e imposição de idéias que contradizem muito mais profundamente com o libertárianismo, Não é uma escolha de menos pior.
 
 ### A manutenção como escolha econômica
 Não se misturar com a política da minha perspectiva acerca do libertárianismo significa não adotá-la como um fim para os meios e nem como um meio para os fins, tê-la como um mecanismo de manutenção não contradiz essa ordem pois faz parte do libertárianismo a propriedade privada e livre mercado defender mantê-lo é diferente de misturar-se com a política, essa é uma das maiores confusões que existem.
