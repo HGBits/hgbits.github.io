@@ -7,6 +7,8 @@ excerpt: Governos do Mundo Industrial, vocês, gigantes cansados de carne e aço
 ---
 **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 
+![Capa do Post](assets/Declaração-do-ciberespaço.png)
+
 # Uma declaração da independência do ciberespaço
 ### 8 de Fevereiro de 1996
 
