@@ -9,10 +9,6 @@ authorship: human
 
 ![Capa do Post](assets/Amor-Artificial.png)
 
-[[TOC]]
-## Seção do Tópico
-![Imagem da Notícia](assets/screenshot.png "Computadores Sobre a mesa")
-
 ### Subseção
 "Há quem defenda que o ser humano é por natureza um ser social. Outros sustentam que o ser humano é por natureza anti-social." (Renzo Novatore)
 
