@@ -124,6 +124,7 @@ title: Título da publicação
 date: 2026-11-13
 updated: 2026-11-13
 excerpt: Resumo curto da publicação.
+authors: Nome Sobrenome, Outro Nome
 tags: Linux, Privacidade, Artigos
 authorship: human
 ---
