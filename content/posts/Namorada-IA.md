@@ -7,7 +7,7 @@ updated:
 authorship: human
 ---
 
-![Capa do Post](assets/)
+![Capa do Post](assets/Amor-Artificial.png)
 
 [[TOC]]
 ## Seção do Tópico

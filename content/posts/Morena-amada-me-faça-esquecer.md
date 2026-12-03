@@ -8,6 +8,8 @@ breaks: true
 authorship: human
 ---
 
+![Capa do Post](assets/Morena-Amada.png)
+
 # Morena amada me faça esquecer
 
 *Eu queria ser capaz de esquecer essa dor em meu peito, mas, quanto mais o tempo passa, mais essa dor cresce dentro de mim.*
