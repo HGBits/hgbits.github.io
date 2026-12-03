@@ -7,7 +7,7 @@ excerpt: Como resolver o problema dos conteúdos nocivos online, que são efeito
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 
-![Capa do Post](assets/)
+![Capa do Post](assets/Zkann.png)
 
 # ZKANN: Uma Possível Solução para o Problema de Conteúdos Nocivos
 ### 1 de janeiro de 2020

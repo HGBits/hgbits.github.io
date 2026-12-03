@@ -7,7 +7,7 @@ excerpt: Contratos inteligentes vão além da máquinas de venda, propõe a inco
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 
-![Capa do Post](assets/)
+![Capa do Post](assets/Contratos-Inteligentes.png)
 
 # A ideia de Contratos Inteligentes
 ### 1 de Janeiro de 1997
