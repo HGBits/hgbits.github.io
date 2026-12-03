@@ -7,5 +7,10 @@ excerpt:
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 
+![Capa do Post](assets/)
+
+# Título
+### Data por extenso
+
 ---
 Fonte: []()
