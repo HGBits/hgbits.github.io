@@ -5,7 +5,7 @@ tags: Ciberespaço, Soberania, Artigos
 authors: John Perry Barlow, Cypherpunks Brasil, EFF
 excerpt: Governos do Mundo Industrial, vocês, gigantes cansados de carne e aço, eu venho do Ciberespaço, o novo lar da Mente. Em nome do futuro, peço-lhe do passado para nos deixar em paz. Você não é bem vindo entre nós. Você não tem soberania onde nos reunimos.
 ---
-**Estou repostando esse artigo com a autorização dos Cypherpunks BR**
+> **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 
 ![Capa do Post](assets/Declaração-do-ciberespaço.png)
 
