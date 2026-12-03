@@ -1,6 +1,6 @@
 ---
 title: 
-date: 2026-11-12
+date: YYYY-MM-DD
 tags: Notícias
 excerpt: 
 updated:
