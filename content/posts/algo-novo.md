@@ -1,10 +1,10 @@
 ---
 title: Algo Novo
 date: 2026-10-29
-tags: Diário
 description: Caro diário, eu venho aqui contá-lo algo novo.
 classification: 18+
 authorship: human
+categories: Diário
 ---
 
 ![Capa do Post](assets/algo-novo.jpg)

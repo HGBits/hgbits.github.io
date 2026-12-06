@@ -1,10 +1,11 @@
 ---
 title: O Âmago
 date: 2026-10-13
-tags: O-Conto-da-Raposa, Poesia
+tags: O-Conto-da-Raposa
 description: a raposa me adotou sem perceber...
 classification: 18+
 authorship: ai-assisted
+categories: Poesia
 ---
 
 ![Capa do Post](assets/O-Âmago.jpg)

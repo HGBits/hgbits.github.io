@@ -1,9 +1,9 @@
 ---
 title: Meu caro amigo, o meu coração gélido.
 date: 2025-08-05
-tags: Poesia
 description: uma ilusão de amor
 authorship: human
+categories: Poesia
 ---
 
 ![Capa do Post](assets/Meu-caro-amigo-o-meu-coração-gélido.jpg)

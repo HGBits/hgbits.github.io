@@ -1,10 +1,11 @@
 ---
 title: Entre as folhas
 date: 2026-10-09
-tags: O-Conto-da-Raposa, Poesia
+tags: O-Conto-da-Raposa
 description: carne e sangue, estou satisfeito.
 classification: 18+
 authorship: ai-assisted
+categories: Poesia
 ---
 
 ![Capa do Post](assets/Entre-as-folhas.jpg)

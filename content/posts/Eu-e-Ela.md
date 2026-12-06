@@ -1,9 +1,9 @@
 ---
 title: Eu e Ela
 date: 2025-08-05
-tags: Poesia
 description: Uma poesia sobre a mais desejável do mundo. 
 authorship: human
+categories: Poesia
 ---
 
 ![Capa do Post](assets/Eu-e-Ela.jpg)

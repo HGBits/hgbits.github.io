@@ -1,9 +1,9 @@
 ---
 title: O Amor não vivido
 date: 2025-07-28
-tags: Poesia
 description: pequena poesia sobre relações amorosas, indecifribilidade e admirar à distância
 authorship: human
+categories: Poesia
 ---
 
 ![Capa do Post](assets/O-amor-não-vivido.jpg)

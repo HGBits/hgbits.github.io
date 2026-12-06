@@ -1,9 +1,10 @@
 ---
 title: Garota da Noite
 date: 2026-07-24
-tags: Poesia, Devaneios
+tags: Devaneios
 description: garota da noite você me fala coisas tão bonitas..
 authorship: human
+categories: Poesia
 ---
 
 ![Capa do Post](assets/Garota-da-Noite.png)

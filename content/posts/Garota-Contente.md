@@ -1,9 +1,10 @@
 ---
 title: A Garota Contente
 date: 2026-07-17
-tags: Poesia, Devaneios
+tags: Devaneios
 description: Quantas vezes nós não nos pegamos pensando no sorriso de uma garota?
 authorship: human
+categories: Poesia
 ---
 
 ![Capa do Post](assets/Garota-Contente.jpg)

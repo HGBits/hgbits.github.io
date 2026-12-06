@@ -1,9 +1,9 @@
 ---
 title: Oque é amar alguém?
 date: 2026-08-07
-tags: Poesia
 description: Por que me nartirizo tanto?
 authorship: human
+categories: Poesia
 ---
 
 ![Capa do Post](assets/Oque-é-amar-alguém.jpg)

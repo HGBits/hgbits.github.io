@@ -1,9 +1,9 @@
 ---
 title: A Folha que caia
 date: 2026-08-07
-tags: Poesia
 description: Vôo para longe e levou meu amor junto.
 authorship: human
+categories: Poesia
 ---
 
 ![Capa do Post](assets/A-Folha-que-caia.png)
