@@ -1,7 +1,7 @@
 ---
 title: Morena amada me faça esquecer
 date: 2026-12-03
-tags: Música, Amor, Romance
+tags: Amor, Romance
 description: Uma canção sobre a dificuldade de esquecer alguém, o peso das lembranças e o desejo de recomeçar. 
 classification: public
 breaks: true
