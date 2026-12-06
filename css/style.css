@@ -211,8 +211,20 @@ hr { border: none; border-top: 1px solid var(--blue-dim); margin: 1.6rem 0; }
   .layout-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2.5rem; }
 }
 .sidebar { display: flex; flex-direction: column; gap: 1.3rem; }
+/* desktop: a sidebar fica fixa na tela e rola por conta própria quando for mais alta que a janela,
+   sem arrastar a página junto (e vice-versa). No mobile ela empilha abaixo do conteúdo, sem limite. */
 @media (min-width: 860px) {
-  .sidebar { position: sticky; top: 1.5rem; }
+  .sidebar {
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    max-height: calc(100dvh - 3rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--blue-dim) transparent;
+    padding-right: .4rem;
+  }
 }
 
 .sidebar-card {
