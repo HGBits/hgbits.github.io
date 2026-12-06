@@ -29,7 +29,7 @@ python -m http.server -d _site 8000   # http://localhost:8000
 
 ## Front matter
 
-O front matter é um bloco opcional no início de cada arquivo Markdown, delimitado por duas linhas com três hífens (`---`). Ele contém metadados usados pelo gerador para montar títulos, datas, listagens, tags e restrição etária.
+O front matter é um bloco opcional no início de cada arquivo Markdown, delimitado por duas linhas com três hífens (`---`). Ele contém metadados usados pelo gerador para montar títulos, datas, listagens, categorias, tags e restrição etária.
 
 ### Campos disponíveis
 
@@ -39,10 +39,10 @@ O front matter é um bloco opcional no início de cada arquivo Markdown, delimit
 | `date` | Não | Data original da publicação no formato `AAAA-MM-DD`. É exibida no post e nas listagens, ordena as publicações e alimenta o arquivo por ano/mês e o RSS. |
 | `updated` | Não | Data da última revisão no formato `AAAA-MM-DD`. Quando preenchida, é exibida no cabeçalho do post como “Atualizado em”; não altera a ordenação nem a data original do RSS. |
 | `description` | Não | Resumo curto exibido na listagem inicial e usado nas descrições de metadados/compartilhamento. Se omitido, fica vazio. |
-| `tags` | Não | Lista de tags separadas por vírgulas. Cada tag gera links e uma página própria. |
-| `categories` | Não | Lista de categorias separadas por vírgulas. Funcionam como tags: geram os mesmos links e páginas e aparecem junto das tags. |
+| `tags` | Não | Lista de tags separadas por vírgulas. Cada tag gera links e uma página própria em `tags/`. |
+| `categories` | Não | Lista de categorias separadas por vírgulas. São independentes das tags: têm página própria em `categorias/`, aba e card próprios no índice e pílula azul em caixa-alta (tags são amarelas). |
 | `classification` | Não | Classificação de conteúdo. `18+` e `adult` restringem o carregamento do corpo até a confirmação e exibem o selo `+18`; `+14`, `14+` e `teen` exibem somente o selo `+14`, sem bloqueio. |
-| `breaks` | Não | `true`, `1`, `yes` ou `sim` preservam cada quebra de linha do parágrafo como `<br>` (útil para versos e diário). Posts com a tag `Poesia` já têm esse comportamento automaticamente. Sem isso, linhas consecutivas são unidas num parágrafo, como no Markdown comum. Em qualquer post, uma linha terminada em dois espaços ou em `\` também gera `<br>`. |
+| `breaks` | Não | `true`, `1`, `yes` ou `sim` preservam cada quebra de linha do parágrafo como `<br>` (útil para versos e diário). Posts com a categoria ou a tag `Poesia` já têm esse comportamento automaticamente. Sem isso, linhas consecutivas são unidas num parágrafo, como no Markdown comum. Em qualquer post, uma linha terminada em dois espaços ou em `\` também gera `<br>`. |
 | `authorship` | Não | Origem da produção editorial. Aceita `human`, `ai-assisted` ou `ai-generated`; exibe um selo no post e nas listagens. |
 | `development` | Não | Quando definido como `true`, exibe o selo “Em desenvolvimento” no cabeçalho do post e nas listagens. Outros valores não ativam o selo. |
 
@@ -87,7 +87,7 @@ O bloco é inspirado na sintaxe YAML, mas **não é um parser YAML completo**. O
 - Use uma propriedade por linha.
 - O texto antes do primeiro `:` é o nome do campo; o restante é o valor.
 - Não use listas YAML, objetos aninhados, continuações de linha ou estruturas complexas.
-- Para `tags` e `categories`, escreva os nomes na mesma linha, separados por vírgulas. Não use a sintaxe de lista com hífens. As categorias são incorporadas ao índice de tags.
+- Para `tags` e `categories`, escreva os nomes na mesma linha, separados por vírgulas. Não use a sintaxe de lista com hífens. Categorias e tags não se misturam: o mesmo nome em `categories` e em `tags` gera duas páginas distintas (`categorias/` e `tags/`).
 - `authorship` aceita `human`, `ai-assisted` ou `ai-generated`. Campo ausente ou valor desconhecido não exibe selo.
 - `authors` aceita um ou mais nomes separados por vírgulas, exibidos na identificação de autoria da publicação. Exemplo: `authors: Nome Sobrenome, Outro Nome`.
 - Valores de texto são mantidos como texto. Em `classification` e `authorship`, espaços externos e aspas simples ou duplas são removidos e o valor é convertido para minúsculas.
@@ -264,7 +264,7 @@ O parser não implementa tachado, notas de rodapé, links por referência, autol
 Por padrão, uma quebra simples no arquivo Markdown não cria uma nova linha visual: as linhas são unidas dentro do mesmo parágrafo. Há três formas de forçar uma quebra (`<br>`):
 
 1. Definir `breaks: true` no front matter. O parser também aceita `1`, `yes` e `sim` como valores equivalentes.
-2. Usar a tag `Poesia`, que ativa o mesmo comportamento automaticamente.
+2. Usar a categoria (ou a tag) `Poesia`, que ativa o mesmo comportamento automaticamente.
 3. Terminar uma linha com dois espaços ou uma barra invertida.
 
 A quebra explícita vale dentro do parágrafo; uma linha em branco continua iniciando um novo parágrafo.
@@ -361,6 +361,7 @@ Além das páginas individuais e da página inicial, o gerador cria:
 - `sobre.html`: página sobre o autor;
 - `artes.html`: galeria das imagens usadas nas publicações;
 - páginas em `tags/`: uma página para cada tag;
+- páginas em `categorias/`: uma página para cada categoria;
 - `feed.xml`: feed RSS;
 - `sitemap.xml`: mapa do site;
 - `404.html`: página de erro servida pelo GitHub Pages;

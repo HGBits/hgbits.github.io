@@ -455,6 +455,18 @@ def tag_link(tag, root=""):
 def tag_pills(tags, root=""):
     return " · ".join(tag_link(t, root) for t in tags)
 
+def category_link(category, root=""):
+    slug = slugify(category)
+    return f'<a class="category" href="{root}categorias/{slug}.html">{html.escape(category.strip())}</a>'
+
+def category_pills(categories, root=""):
+    return " · ".join(category_link(c, root) for c in categories)
+
+def post_labels(post, root=""):
+    """Categorias primeiro, depois tags. São taxonomias independentes, com estilo e páginas próprias."""
+    parts = [category_pills(post["categories"], root), tag_pills(post["tags"], root)]
+    return " ".join(p for p in parts if p)
+
 def render_post_list(posts_list, root=""):
     items = []
     for post in posts_list:
@@ -473,9 +485,9 @@ def render_post_list(posts_list, root=""):
             cover_alt = html.escape(f'Capa de {post["title"]}', quote=True)
             cover_html = (f'<a class="post-cover" href="{root}posts/{post["slug"]}.html" tabindex="-1" aria-hidden="true">'
                           + picture(f'<img src="{cover_src}" alt="{cover_alt}"{img_attrs(post["cover"])} loading="lazy">', post["cover"], root, SIZES_CARD) + '</a>\n        ')
-        items.append(f'''      <li data-search="{html.escape((post["title"] + " " + post["description"] + " " + " ".join(post["tags"])).lower(), quote=True)}">
+        items.append(f'''      <li data-search="{html.escape((post["title"] + " " + post["description"] + " " + " ".join(post["categories"] + post["tags"])).lower(), quote=True)}">
         {cover_html}<div><a href="{root}posts/{post["slug"]}.html">{html.escape(post["title"])}</a> {classification_badge} {development_badge} {authorship_badge}</div>
-        <p class="meta">{format_date(post["date"])}{f' &middot; Por: {html.escape(", ".join(post["authors"]))}' if post["authors"] else ""} &middot; {post["reading"]} min de leitura {tag_pills(post["tags"], root)}</p>
+        <p class="meta">{format_date(post["date"])}{f' &middot; Por: {html.escape(", ".join(post["authors"]))}' if post["authors"] else ""} &middot; {post["reading"]} min de leitura {post_labels(post, root)}</p>
         <p class="excerpt">{html.escape(post["description"])}</p>
       </li>''')
     return "\n".join(items)
@@ -541,7 +553,7 @@ def build_rss(posts):
 </rss>
 '''
 
-def build_sitemap(posts, tag_map):
+def build_sitemap(posts, tag_map, category_map):
     """lastmod só quando é verdadeiro: data do post (ou updated), e para tags/índice/artes
     a do post mais recente. Páginas sem data própria (sobre, termos, privacidade) ficam
     sem lastmod em vez de receber a data do build."""
@@ -557,6 +569,8 @@ def build_sitemap(posts, tag_map):
     urls += [(post_url(p["slug"]), mod(p)) for p in posts]
     urls += [(f"{SITE_URL}/tags/{slugify(t)}.html", max((mod(p) for p in plist), default=""))
              for t, plist in tag_map.items()]
+    urls += [(f"{SITE_URL}/categorias/{slugify(c)}.html", max((mod(p) for p in plist), default=""))
+             for c, plist in category_map.items()]
     entries = "\n".join(
         "  <url>\n    <loc>" + u + "</loc>\n"
         + (f"    <lastmod>{lastmod}</lastmod>\n" if lastmod else "")
@@ -611,8 +625,9 @@ def main():
         meta, body = parse_frontmatter(raw)
         tags = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
         categories = [c.strip() for c in meta.get("categories", "").split(",") if c.strip()]
-        # Categorias funcionam como tags: compartilham links, páginas e índice.
-        tags = list(dict.fromkeys(tags + categories))
+        # Categorias e tags são taxonomias separadas (páginas, índice e estilo próprios).
+        tags = list(dict.fromkeys(tags))
+        categories = list(dict.fromkeys(categories))
         classification = meta.get("classification", "").strip().strip("\\\"'").lower()
         authors = [a.strip() for a in meta.get("authors", "").split(",") if a.strip()]
         authorship = meta.get("authorship", "").strip().strip("\\\"'").lower()
@@ -628,7 +643,7 @@ def main():
         )
         adult = classification in {"18+", "adult"}
         hard_breaks = (meta.get("breaks", "").strip().strip("\\\"'").lower() in {"true", "1", "yes", "sim"}
-                       or any(t.lower() == "poesia" for t in tags))
+                       or any(t.lower() == "poesia" for t in categories + tags))
         raw_body_html = markdown_to_html(body, root="../", post_links=post_links, hard_breaks=hard_breaks)
         body_html, toc = add_heading_ids(raw_body_html)
         posts.append({
@@ -643,6 +658,7 @@ def main():
             "authorship_badge": authorship_badge,
             "development": meta.get("development", "").strip().strip("\\\"'").lower() == "true",
             "tags": tags,
+            "categories": categories,
             "images": extract_images(body),
             "cover": extract_cover(body),
             "body_html": body_html,
@@ -710,7 +726,7 @@ def main():
       <header class="post-header">
         <h1>{html.escape(post["title"])}{teen_badge} {development_badge} {post["authorship_badge"]}</h1>
         <p class="byline">Publicado em: {format_date(post["date"])}{f' &middot; Atualizado em: {format_date(post["updated"])}' if post["updated"] else ''}{f' &middot; Por: {html.escape(", ".join(post["authors"]))}' if post["authors"] else ''} &middot; {post["reading"]} min de leitura</p>
-        <p class="tags">{tag_pills(post["tags"], root="../")}</p>
+        <p class="tags">{post_labels(post, root="../")}</p>
       </header>
 {toc_html}
       <div id="post-content">
@@ -765,7 +781,7 @@ def main():
       <header class="post-header">
         <h1>{html.escape(post["title"])} <span class="adult-badge" aria-label="Classificação indicativa: 18 anos ou mais">+18</span> {development_badge} {post["authorship_badge"]}</h1>
         <p class="byline">Publicado em: {format_date(post["date"])}{f' &middot; Por: {html.escape(", ".join(post["authors"]))}' if post["authors"] else ''}</p>
-        <p class="tags">{tag_pills(post["tags"], root="../")}</p>
+        <p class="tags">{post_labels(post, root="../")}</p>
       </header>
       <section class="age-gate" id="post-content" data-age-gate
                data-age-content-url="../restricted/{html.escape(post["slug"], quote=True)}.html">
@@ -818,9 +834,12 @@ def main():
 
     # ---------- gera lista de tags ----------
     tag_map = {}
+    category_map = {}
     for post in posts:
         for t in post["tags"]:
             tag_map.setdefault(t, []).append(post)
+        for c in post["categories"]:
+            category_map.setdefault(c, []).append(post)
 
     # ---------- arquivo por ano e mês ----------
     year_map = {}
@@ -835,14 +854,19 @@ def main():
 
     posts_items = render_post_list(posts, root="")
 
-    tags_items = "\n".join(f'''      <li>
-        {tag_link(tag)}
+    def term_items(term_map, link_fn):
+        return "\n".join(f'''      <li>
+        {link_fn(term)}
         <ul class="taglist-posts">
 {chr(10).join(f'          <li><a href="posts/{p["slug"]}.html">{html.escape(p["title"])}</a></li>' for p in plist)}
         </ul>
-      </li>''' for tag, plist in tag_map.items())
+      </li>''' for term, plist in term_map.items())
+
+    tags_items = term_items(tag_map, tag_link)
+    categories_items = term_items(category_map, category_link)
 
     tag_cloud = " ".join(tag_link(t) for t in sorted(tag_map.keys()))
+    category_cloud = " ".join(category_link(c) for c in sorted(category_map.keys()))
     month_names = {
         1: "janeiro", 2: "fevereiro", 3: "março", 4: "abril",
         5: "maio", 6: "junho", 7: "julho", 8: "agosto",
@@ -886,10 +910,12 @@ def main():
 
         <div class="tabs">
           <input type="radio" name="tabs" id="tab-posts" checked>
+          <input type="radio" name="tabs" id="tab-categorias">
           <input type="radio" name="tabs" id="tab-tags">
           <input type="radio" name="tabs" id="tab-anos">
           <div class="tab-labels">
             <label for="tab-posts">Posts</label>
+            <label for="tab-categorias">Categorias</label>
             <label for="tab-tags">Tags</label>
             <label for="tab-anos">Anos</label>
           </div>
@@ -897,6 +923,11 @@ def main():
             <section class="tab-panel panel-posts">
               <ul class="postlist">
 {posts_items}
+              </ul>
+            </section>
+            <section class="tab-panel panel-categorias">
+              <ul class="taglist">
+{categories_items}
               </ul>
             </section>
             <section class="tab-panel panel-tags">
@@ -925,6 +956,10 @@ def main():
           </div>
           <p>{html.escape(SITE_DESCRIPTION)}</p>
           <a href="sobre.html">saiba mais &rarr;</a>
+        </div>
+        <div class="sidebar-card">
+          <h2>categorias</h2>
+          <div class="tag-cloud">{category_cloud}</div>
         </div>
         <div class="sidebar-card">
           <h2>tags</h2>
@@ -1060,33 +1095,37 @@ def main():
     )
     (OUT_DIR / "artes.html").write_text(artes_html, encoding="utf-8")
 
-    # ---------- páginas por tag ----------
-    (OUT_DIR / "tags").mkdir(parents=True, exist_ok=True)
-    for tag, plist in tag_map.items():
-        slug = slugify(tag)
-        n = len(plist)
-        tag_body = f'''    <article class="article-wrap">
-      <h1>tag: {html.escape(tag)}</h1>
-      <p class="tagline">{n} post{"s" if n != 1 else ""} com essa tag.</p>
+    # ---------- páginas por tag e por categoria ----------
+    for dirname, label, term_map, phrase, desc in (
+        ("tags", "tag", tag_map, "com essa tag", "Posts marcados com a tag"),
+        ("categorias", "categoria", category_map, "nessa categoria", "Posts na categoria"),
+    ):
+        (OUT_DIR / dirname).mkdir(parents=True, exist_ok=True)
+        for term, plist in term_map.items():
+            slug = slugify(term)
+            n = len(plist)
+            term_body = f'''    <article class="article-wrap">
+      <h1>{label}: {html.escape(term)}</h1>
+      <p class="tagline">{n} post{"s" if n != 1 else ""} {phrase}.</p>
       <ul class="postlist">
 {render_post_list(plist, root="../")}
       </ul>
       <p class="colophon"><a href="../index.html">&larr; voltar pra todos os posts</a></p>
     </article>'''
-        tag_html_out = render(
-            TEMPLATE,
-            TITLE=html.escape(f'tag: {tag} :: hgbits', quote=True),
-            DESCRIPTION=html.escape(f'Posts marcados com a tag {tag}.', quote=True),
-            HEAD_EXTRA=head_extra(f"{SITE_URL}/tags/{slug}.html", "website", f"tag: {tag}", f"Posts marcados com a tag {tag}."),
-            YEAR=str(datetime.now().year),
-            ROOT="../",
-            BODY=tag_body,
-        )
-        (OUT_DIR / "tags" / f"{slug}.html").write_text(tag_html_out, encoding="utf-8")
+            term_html_out = render(
+                TEMPLATE,
+                TITLE=html.escape(f'{label}: {term} :: hgbits', quote=True),
+                DESCRIPTION=html.escape(f'{desc} {term}.', quote=True),
+                HEAD_EXTRA=head_extra(f"{SITE_URL}/{dirname}/{slug}.html", "website", f"{label}: {term}", f"{desc} {term}."),
+                YEAR=str(datetime.now().year),
+                ROOT="../",
+                BODY=term_body,
+            )
+            (OUT_DIR / dirname / f"{slug}.html").write_text(term_html_out, encoding="utf-8")
 
     # ---------- feed.xml + sitemap.xml ----------
     (OUT_DIR / "feed.xml").write_text(build_rss(posts), encoding="utf-8")
-    (OUT_DIR / "sitemap.xml").write_text(build_sitemap(posts, tag_map), encoding="utf-8")
+    (OUT_DIR / "sitemap.xml").write_text(build_sitemap(posts, tag_map, category_map), encoding="utf-8")
 
     # ---------- 404.html (GitHub Pages serve este arquivo em URLs inexistentes) ----------
     # ROOT="/" porque a página é servida em qualquer caminho.
@@ -1114,8 +1153,8 @@ def main():
 
     copy_public_files()
 
-    print(f"OK: {len(posts)} posts, {len(tag_map)} tags, index.html, sobre.html, termos.html, privacidade.html, "
-          f"artes.html, {len(tag_map)} páginas de tag, feed.xml e sitemap.xml gerados.")
+    print(f"OK: {len(posts)} posts, {len(tag_map)} tags, {len(category_map)} categorias, index.html, sobre.html, termos.html, privacidade.html, "
+          f"artes.html, {len(tag_map)} páginas de tag, {len(category_map)} páginas de categoria, feed.xml e sitemap.xml gerados.")
 
 if __name__ == "__main__":
     main()
