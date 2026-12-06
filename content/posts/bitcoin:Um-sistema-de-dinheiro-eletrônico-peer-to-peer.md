@@ -1,9 +1,10 @@
 ---
 title: Bitcoin: Um sistema de dinheiro eletrônico peer-to-peer
 date: 2026-12-03
-tags: Artigos, Bitcoin, P2P, Economia, Tecnologia, Dinheiro
+tags: Bitcoin, P2P, Economia, Tecnologia, Dinheiro
 authors: Satoshi Nakamoto, Cypherpunks Brasil
 excerpt: Bitcoin é uma criptomoeda descentralizada, sendo um dinheiro eletrônico para transações ponto a ponto.
+categories: Artigos
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 

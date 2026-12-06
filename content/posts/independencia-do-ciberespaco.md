@@ -1,9 +1,10 @@
 ---
 title: Uma declaração da independência do ciberespaço
 date: 2026-12-03
-tags: Ciberespaço, Soberania, Artigos
+tags: Ciberespaço, Soberania
 authors: John Perry Barlow, Cypherpunks Brasil, EFF
 description: Governos do Mundo Industrial, vocês, gigantes cansados de carne e aço, eu venho do Ciberespaço, o novo lar da Mente. Em nome do futuro, peço-lhe do passado para nos deixar em paz. Você não é bem vindo entre nós. Você não tem soberania onde nos reunimos.
+categories: Artigos
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 

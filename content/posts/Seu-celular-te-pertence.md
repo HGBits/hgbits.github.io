@@ -1,10 +1,10 @@
 ---
 title: Seu celular realmente te pertence?
 date: 2026-07-09
-tags: Artigos
 updated: 2026-11-03
 description: essa é uma pergunta importante e a resposta dela deve levar várias coisas em consideração seja a Liberdade de customização, o Sideload de apps, ou a possibilidade de trocar de sistema, etc
 authorship: human
+categories: Artigos
 ---
 
 ![Capa do Post](assets/Seu-Celular-Realmente-Te-Pertence.jpg)

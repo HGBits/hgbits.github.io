@@ -2,8 +2,9 @@
 title: A ideia de Contratos Inteligentes
 date: 2026-12-03
 authors: Nick Szabo, Cypherpunks Brasil
-tags: Smart Contracts, Segurança, Artigos
+tags: Smart Contracts, Segurança
 description: Contratos inteligentes vão além da máquinas de venda, propõe a incorporação de contratos em todas as formas de propriedades valiosas e controladas por meios digitais.
+categories: Artigos
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 

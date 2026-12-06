@@ -1,10 +1,10 @@
 ---
 title: Promessas e Contratos
 date: 2024-03-18
-tags: Artigos
 updated: 2026-11-06
 description: "Promessas foram feitas para serem cumpridas" (O Vendedor de sonhos)
 authorship: human
+categories: Artigos
 ---
 
 ![Capa do Post](assets/Promessas-e-Contratos.png)

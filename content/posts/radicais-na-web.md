@@ -2,9 +2,10 @@
 title: Radicais na Web
 date: 2026-12-03
 authors: L.A. Kauffman, Cypherpunks Brasil
-tags: Protesto, Liberdade, Anarquismo, criptoanarquia, Artigos
+tags: Protesto, Liberdade, Anarquismo, criptoanarquia
 description: Os movimentos não nascem na Internet. O reino digital não pode fornecer a centelha misteriosa que transforma uma causa obscura em uma paixão generalizada, que motiva indivíduos dispersos a agirem coletivamente.
 
+categories: Artigos
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 

@@ -1,10 +1,11 @@
 ---
 title: Namoradas virtuais com IA
 date: 2026-12-03
-tags: Artigos, IA
+tags: IA
 description: A Existência de Namoradas Artificiais são a amostra de que nossa sociedade da maneira que ela existe hoje está em declínio...
 updated:
 authorship: human
+categories: Artigos
 ---
 
 ![Capa do Post](assets/Amor-Artificial.png)

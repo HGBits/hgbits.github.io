@@ -1,10 +1,10 @@
 ---
 title: Existe um Problema de Superpopulação no Mundo??
 date: 2026-11-12
-tags: Artigos
 description: cada vez mais nascem menos filhos no mundo e já prevem que em 2100 a taxa mundial será de 1,66 e com isso teremos uma redução da população mundial.
 updated:
 authorship: human
+categories: Artigos
 ---
 
 ![Capa do Post](assets/Superpopulação.png)

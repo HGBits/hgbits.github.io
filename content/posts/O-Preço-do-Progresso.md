@@ -1,11 +1,11 @@
 ---
 title: O Preço do Progresso
 date: 2026-11-14
-tags: Artigos
 description: 
 updated:
 authorship: human
 development: true
+categories: Artigos
 ---
 
 ![Capa do Post](assets/O-Preço-do-Progresso.png)

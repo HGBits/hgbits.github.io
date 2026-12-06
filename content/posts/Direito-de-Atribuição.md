@@ -1,11 +1,11 @@
 ---
 title: Direito de atribuição existe?
 date: 2026-07-11
-tags: Artigos
 updated: 2026-11-30
 development: true
 description: É Importante que separemos para compreensão o que os termos "Propriedade Privada", "Propriedade Interlectual" e "Emissor Primário" significam...
 authorship: ai-assisted
+categories: Artigos
 ---
 
 ![Capa do Post](assets/Direito-de-Atribuição-Existe.png)
