@@ -1,7 +1,7 @@
 ---
 title: Nem a NSA está segura.
 date: 2026-11-18
-excerpt: A queda temporária de uma rede da NSA e uma falha no Bitcoin Core envolvendo conexões Tor levantam uma questão incômoda: em uma era de desenvolvimento acelerado por IA, ainda sabemos o quanto nossos sistemas são seguros?
+description: A queda temporária de uma rede da NSA e uma falha no Bitcoin Core envolvendo conexões Tor levantam uma questão incômoda: em uma era de desenvolvimento acelerado por IA, ainda sabemos o quanto nossos sistemas são seguros?
 tags: Segurança, Tecnologia, IA, Privacidade
 authorship: ai-assisted
 ---

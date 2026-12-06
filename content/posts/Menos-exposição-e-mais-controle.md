@@ -1,7 +1,7 @@
 ---
 title: Menos exposição, mais controle: hardening no Arch Linux e NixOS
 date: 2026-11-19
-excerpt: Um guia prático para reduzir a superfície de ataque no Arch Linux e NixOS, com configurações de firewall, systemd, isolamento de processos, DNS e ambientes de desenvolvimento.
+description: Um guia prático para reduzir a superfície de ataque no Arch Linux e NixOS, com configurações de firewall, systemd, isolamento de processos, DNS e ambientes de desenvolvimento.
 tags: Linux, Arch Linux, NixOS, Segurança, Hardening
 authorship: ai-assisted
 ---

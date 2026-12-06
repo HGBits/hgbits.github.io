@@ -2,7 +2,7 @@
 title: O Calor que Ficou
 date: 2026-11-27
 tags: Diário
-excerpt: nunca tive uma experiência tão íntima e particular.
+description: nunca tive uma experiência tão íntima e particular.
 classification: 18+
 authorship: human
 ---

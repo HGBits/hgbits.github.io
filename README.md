@@ -38,14 +38,15 @@ O front matter é um bloco opcional no início de cada arquivo Markdown, delimit
 | `title` | Não | Título da publicação. Se omitido, o nome do arquivo (sem `.md`) é usado. |
 | `date` | Não | Data original da publicação no formato `AAAA-MM-DD`. É exibida no post e nas listagens, ordena as publicações e alimenta o arquivo por ano/mês e o RSS. |
 | `updated` | Não | Data da última revisão no formato `AAAA-MM-DD`. Quando preenchida, é exibida no cabeçalho do post como “Atualizado em”; não altera a ordenação nem a data original do RSS. |
-| `excerpt` | Não | Resumo curto exibido na listagem inicial e usado nas descrições de metadados/compartilhamento. Se omitido, fica vazio. |
+| `description` | Não | Resumo curto exibido na listagem inicial e usado nas descrições de metadados/compartilhamento. Se omitido, fica vazio. |
 | `tags` | Não | Lista de tags separadas por vírgulas. Cada tag gera links e uma página própria. |
+| `categories` | Não | Lista de categorias separadas por vírgulas. Funcionam como tags: geram os mesmos links e páginas e aparecem junto das tags. |
 | `classification` | Não | Classificação de conteúdo. `18+` e `adult` restringem o carregamento do corpo até a confirmação e exibem o selo `+18`; `+14`, `14+` e `teen` exibem somente o selo `+14`, sem bloqueio. |
 | `breaks` | Não | `true`, `1`, `yes` ou `sim` preservam cada quebra de linha do parágrafo como `<br>` (útil para versos e diário). Posts com a tag `Poesia` já têm esse comportamento automaticamente. Sem isso, linhas consecutivas são unidas num parágrafo, como no Markdown comum. Em qualquer post, uma linha terminada em dois espaços ou em `\` também gera `<br>`. |
 | `authorship` | Não | Origem da produção editorial. Aceita `human`, `ai-assisted` ou `ai-generated`; exibe um selo no post e nas listagens. |
 | `development` | Não | Quando definido como `true`, exibe o selo “Em desenvolvimento” no cabeçalho do post e nas listagens. Outros valores não ativam o selo. |
 
-Todos os campos são opcionais para o parser. Na prática, recomenda-se informar pelo menos `title`, `date` e `excerpt` para que a publicação apareça corretamente identificada e contextualizada.
+Todos os campos são opcionais para o parser. Na prática, recomenda-se informar pelo menos `title`, `date` e `description` para que a publicação apareça corretamente identificada e contextualizada.
 
 ### Exemplo completo
 
@@ -54,7 +55,7 @@ Todos os campos são opcionais para o parser. Na prática, recomenda-se informar
 title: Uma publicação de exemplo
 date: 2026-10-31
 updated: 2026-11-03
-excerpt: Um resumo curto que aparece na página inicial.
+description: Um resumo curto que aparece na página inicial.
 tags: Linux, Segurança, Desenvolvimento
 classification: public
 authorship: human
@@ -70,7 +71,7 @@ Para uma publicação destinada a adultos:
 title: Uma publicação adulta
 date: 2026-10-31
 updated: 2026-11-03
-excerpt: Resumo da publicação.
+description: Resumo da publicação.
 tags: Pessoal, Reflexões
 classification: 18+
 ---
@@ -85,7 +86,7 @@ O bloco é inspirado na sintaxe YAML, mas **não é um parser YAML completo**. O
 - Use uma propriedade por linha.
 - O texto antes do primeiro `:` é o nome do campo; o restante é o valor.
 - Não use listas YAML, objetos aninhados, continuações de linha ou estruturas complexas.
-- Para `tags`, escreva os nomes na mesma linha, separados por vírgulas. Não use a sintaxe de lista com hífens.
+- Para `tags` e `categories`, escreva os nomes na mesma linha, separados por vírgulas. Não use a sintaxe de lista com hífens. As categorias são incorporadas ao índice de tags.
 - `authorship` aceita `human`, `ai-assisted` ou `ai-generated`. Campo ausente ou valor desconhecido não exibe selo.
 - `authors` aceita um ou mais nomes separados por vírgulas, exibidos na identificação de autoria da publicação. Exemplo: `authors: Nome Sobrenome, Outro Nome`.
 - Valores de texto são mantidos como texto. Em `classification` e `authorship`, espaços externos e aspas simples ou duplas são removidos e o valor é convertido para minúsculas.
@@ -119,7 +120,7 @@ Para posts restritos (`18+`/`adult`), o build:
 1. Gera a página do post sem o corpo. Ela contém título, data, tags, selo `+18` e o Age Gate.
 2. Renderiza o corpo em um fragmento HTML separado em `_site/restricted/<slug>.html`. Esse arquivo não é incluído na página inicial, no feed, na busca nem nos metadados.
 3. O navegador só solicita o fragmento depois que o leitor confirma ter 18 anos ou mais. Se a pessoa recusar, nenhuma requisição é feita. Se a confirmação já estiver salva em `localStorage`, o fragmento é carregado automaticamente ao abrir o post.
-4. Mantém o `excerpt` público para contextualizar a publicação. Posts adultos continuam sem botão de compartilhamento; a capa (`![Capa do Post](...)`) segue pública na listagem e na galeria Artes, e os comentários Giscus só carregam depois da confirmação de maioridade.
+4. Mantém o `description` público para contextualizar a publicação. Posts adultos continuam sem botão de compartilhamento; a capa (`![Capa do Post](...)`) segue pública na listagem e na galeria Artes, e os comentários Giscus só carregam depois da confirmação de maioridade.
 5. As imagens referenciadas pelo fragmento usam os caminhos normais de `assets/`; como o site é estático, esses arquivos também podem ser acessados diretamente.
 
 **Limite importante:** o Age Gate controla quando o navegador carrega o conteúdo, não quem pode baixá-lo. O fragmento em `/restricted/` é um recurso público e qualquer pessoa que descubra sua URL pode acessá-lo sem confirmar idade. Isso é lazy loading e uma barreira de interface, não autenticação nem proteção de conteúdo. O Markdown original continua fora da pasta publicada; somente o HTML renderizado do fragmento é publicado.
@@ -141,7 +142,7 @@ Exemplo:
 title: Minha publicação
 date: 2026-10-31
 updated: 2026-11-03
-excerpt: Resumo da publicação.
+description: Resumo da publicação.
 tags: Linux, Desenvolvimento
 ---
 ```

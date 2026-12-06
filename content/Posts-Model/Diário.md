@@ -2,7 +2,8 @@
 title: 
 date: YYYY-MM-DD
 tags: Diário
-excerpt: 
+categories:
+description: 
 classification: 18+
 authorship:
 ---

@@ -3,7 +3,7 @@ title: ZKANN: Uma Possível Solução para o Problema de Conteúdos Nocivos
 date: 2026-12-03
 tags: Artigos, Privacidade, Censura, Criptografia, redes neurais artificiais, Inteligência Artificial
 authors: Ross Ulbricht, Cypherpunks Brasil
-excerpt: Como resolver o problema dos conteúdos nocivos online, que são efeitos colaterais da Privacidade? Ross Ulbricht, fundador da lendária Silk Road, propõe ZKANNs como ponto de equilíbrio entre a privacidade e a censura, como um meio que permite "a censura sem a perda de privacidade", como ele mesmo diz, permitindo a verificação de conteúdos online sem a possibilidade de se saber o que está contido nas publicações, tudo isso através de redes neurais artificiais descentralizadas.
+description: Como resolver o problema dos conteúdos nocivos online, que são efeitos colaterais da Privacidade? Ross Ulbricht, fundador da lendária Silk Road, propõe ZKANNs como ponto de equilíbrio entre a privacidade e a censura, como um meio que permite "a censura sem a perda de privacidade", como ele mesmo diz, permitindo a verificação de conteúdos online sem a possibilidade de se saber o que está contido nas publicações, tudo isso através de redes neurais artificiais descentralizadas.
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 

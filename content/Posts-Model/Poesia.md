@@ -2,7 +2,8 @@
 title: 
 date: 2026-11-12
 tags: Poesia
-excerpt: 
+categories:
+description: 
 classification: 18+
 authorship:
 ---

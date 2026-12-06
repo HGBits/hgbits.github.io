@@ -2,7 +2,8 @@
 title: 
 date: YYYY-MM-DD
 tags: Artigos
-excerpt: 
+categories:
+description: 
 updated:
 authorship:
 ---

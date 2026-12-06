@@ -2,7 +2,7 @@
 title: Além do Consenso
 date: 2026-11-12
 tags: Guia de Leitura, Lista de canais, Libertárianismo, Cypherpunk
-excerpt: Referências e reflexões sobre libertarianismo, cypherpunk, liberdade individual e tecnologia, acompanhadas de críticas e questionamentos.
+description: Referências e reflexões sobre libertarianismo, cypherpunk, liberdade individual e tecnologia, acompanhadas de críticas e questionamentos.
 updated:
 authorship: human
 ---

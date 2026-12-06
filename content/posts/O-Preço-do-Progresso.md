@@ -2,7 +2,7 @@
 title: O Preço do Progresso
 date: 2026-11-14
 tags: Artigos
-excerpt: 
+description: 
 updated:
 authorship: human
 development: true

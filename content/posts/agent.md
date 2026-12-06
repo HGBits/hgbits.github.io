@@ -123,7 +123,7 @@ O bloco de metadados, quando presente, fica no início do arquivo e usa o format
 title: Título da publicação
 date: 2026-11-13
 updated: 2026-11-13
-excerpt: Resumo curto da publicação.
+description: Resumo curto da publicação.
 authors: Nome Sobrenome, Outro Nome
 tags: Linux, Privacidade, Artigos
 authorship: human

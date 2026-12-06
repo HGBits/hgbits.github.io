@@ -114,10 +114,10 @@ def main():
         if not fragment.is_file():
             errors.append(f"fragmento do post adulto ausente: restricted/{slug}.html")
 
-        excerpt = meta.get("excerpt", "").strip()
+        description = meta.get("description", "").strip()
         lines = {line.strip() for line in body.splitlines()
                  if len(line.strip()) >= MIN_LINE and not line.strip().startswith("![")
-                 and line.strip() not in excerpt}
+                 and line.strip() not in description}
         for rel, published_text in corpus.items():
             for line in lines:
                 if (line in published_text or html.escape(line, quote=False) in published_text

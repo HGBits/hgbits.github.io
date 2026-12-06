@@ -1,7 +1,7 @@
 ---
 title: Controle de acesso e segurança multiusuário no Linux
 date: 2026-11-19
-excerpt: Compartilhar uma máquina Linux não significa compartilhar seus arquivos, credenciais e privilégios. Um guia prático de isolamento e controle de acesso no Arch Linux e NixOS.
+description: Compartilhar uma máquina Linux não significa compartilhar seus arquivos, credenciais e privilégios. Um guia prático de isolamento e controle de acesso no Arch Linux e NixOS.
 tags: Linux, Segurança, Arch Linux, NixOS, Hardening
 authorship: ai-assisted
 ---

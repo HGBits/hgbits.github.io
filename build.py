@@ -473,10 +473,10 @@ def render_post_list(posts_list, root=""):
             cover_alt = html.escape(f'Capa de {post["title"]}', quote=True)
             cover_html = (f'<a class="post-cover" href="{root}posts/{post["slug"]}.html" tabindex="-1" aria-hidden="true">'
                           + picture(f'<img src="{cover_src}" alt="{cover_alt}"{img_attrs(post["cover"])} loading="lazy">', post["cover"], root, SIZES_CARD) + '</a>\n        ')
-        items.append(f'''      <li data-search="{html.escape((post["title"] + " " + post["excerpt"] + " " + " ".join(post["tags"])).lower(), quote=True)}">
+        items.append(f'''      <li data-search="{html.escape((post["title"] + " " + post["description"] + " " + " ".join(post["tags"])).lower(), quote=True)}">
         {cover_html}<div><a href="{root}posts/{post["slug"]}.html">{html.escape(post["title"])}</a> {classification_badge} {development_badge} {authorship_badge}</div>
         <p class="meta">{format_date(post["date"])}{f' &middot; Por: {html.escape(", ".join(post["authors"]))}' if post["authors"] else ""} &middot; {post["reading"]} min de leitura {tag_pills(post["tags"], root)}</p>
-        <p class="excerpt">{html.escape(post["excerpt"])}</p>
+        <p class="excerpt">{html.escape(post["description"])}</p>
       </li>''')
     return "\n".join(items)
 
@@ -610,6 +610,9 @@ def main():
         raw = md_file.read_text(encoding="utf-8")
         meta, body = parse_frontmatter(raw)
         tags = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
+        categories = [c.strip() for c in meta.get("categories", "").split(",") if c.strip()]
+        # Categorias funcionam como tags: compartilham links, páginas e índice.
+        tags = list(dict.fromkeys(tags + categories))
         classification = meta.get("classification", "").strip().strip("\\\"'").lower()
         authors = [a.strip() for a in meta.get("authors", "").split(",") if a.strip()]
         authorship = meta.get("authorship", "").strip().strip("\\\"'").lower()
@@ -633,7 +636,7 @@ def main():
             "title": meta.get("title", md_file.stem),
             "date": meta.get("date", ""),
             "updated": meta.get("updated", "").strip().strip('"\''),
-            "excerpt": meta.get("excerpt", ""),
+            "description": meta.get("description", ""),
             "classification": classification,
             "authors": authors,
             "authorship": authorship,
@@ -802,9 +805,9 @@ def main():
         html_out = render(
             TEMPLATE,
             TITLE=html.escape(f'{post["title"]} :: hgbits', quote=True),
-            DESCRIPTION=html.escape(post["excerpt"], quote=True),
+            DESCRIPTION=html.escape(post["description"], quote=True),
             HEAD_EXTRA=head_extra(
-                canonical, "article", post["title"], post["excerpt"],
+                canonical, "article", post["title"], post["description"],
                 og_image=(f'{SITE_URL}/{quote(post["cover"], safe="/")}' if post["cover"]
                           and not post["cover"].startswith(("http", "/")) else "")),
             YEAR=str(datetime.now().year),

@@ -4,7 +4,7 @@ date: 2026-07-11
 tags: Artigos
 updated: 2026-11-30
 development: true
-excerpt: É Importante que separemos para compreensão o que os termos "Propriedade Privada", "Propriedade Interlectual" e "Emissor Primário" significam...
+description: É Importante que separemos para compreensão o que os termos "Propriedade Privada", "Propriedade Interlectual" e "Emissor Primário" significam...
 authorship: ai-assisted
 ---
 
