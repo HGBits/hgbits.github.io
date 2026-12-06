@@ -57,6 +57,7 @@ date: 2026-10-31
 updated: 2026-11-03
 description: Um resumo curto que aparece na página inicial.
 tags: Linux, Segurança, Desenvolvimento
+categories: Tecnologia, Sistemas
 classification: public
 authorship: human
 ---
