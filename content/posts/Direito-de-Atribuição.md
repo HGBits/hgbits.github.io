@@ -1,6 +1,7 @@
 ---
 title: Direito de atribuição existe?
 date: 2026-07-11
+tags: Propriedade Intelectual, Software Livre
 updated: 2026-11-30
 development: true
 description: É Importante que separemos para compreensão o que os termos "Propriedade Privada", "Propriedade Interlectual" e "Emissor Primário" significam...

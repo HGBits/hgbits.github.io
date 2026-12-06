@@ -1,6 +1,7 @@
 ---
 title: O Preço do Progresso
 date: 2026-11-14
+tags: Tecnologia, Trabalho
 description: 
 updated:
 authorship: human

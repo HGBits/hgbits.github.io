@@ -1,6 +1,7 @@
 ---
 title: Descoberta
 date: 2026-09-04
+tags: Autoconhecimento
 description: Falta de sexo, junto de uma libido muito alta é uma mistura infernal.
 classification: 18+
 authorship: human

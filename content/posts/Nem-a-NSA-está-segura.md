@@ -4,6 +4,7 @@ date: 2026-11-18
 description: A queda temporária de uma rede da NSA e uma falha no Bitcoin Core envolvendo conexões Tor levantam uma questão incômoda: em uma era de desenvolvimento acelerado por IA, ainda sabemos o quanto nossos sistemas são seguros?
 tags: Segurança, Tecnologia, IA, Privacidade
 authorship: ai-assisted
+categories: Notícias
 ---
 
 ![Capa do Post](assets/NEM-A-NSA-ESTÁ-SEGURA.png)

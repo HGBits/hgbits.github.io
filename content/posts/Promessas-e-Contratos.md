@@ -1,6 +1,7 @@
 ---
 title: Promessas e Contratos
 date: 2024-03-18
+tags: Contratos, Reputação
 updated: 2026-11-06
 description: "Promessas foram feitas para serem cumpridas" (O Vendedor de sonhos)
 authorship: human

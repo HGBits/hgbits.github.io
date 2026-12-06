@@ -452,15 +452,24 @@ def tag_link(tag, root=""):
     slug = slugify(tag)
     return f'<a class="tag" href="{root}tags/{slug}.html">{html.escape(tag.strip())}</a>'
 
+# Separador entre pílulas: só aparece em navegadores de texto (o CSS esconde .sep),
+# onde as pílulas viram links em sequência e precisam de algo entre elas.
+LABEL_SEP = ' <span class="sep" aria-hidden="true">&middot;</span> '
+
+def tag_cloud_link(tag, count, root=""):
+    """Tag da sidebar: igual a tag_link, com a contagem de posts quando passa de 1."""
+    n = f' <span class="count">{count}</span>' if count > 1 else ""
+    return f'<a class="tag" href="{root}tags/{slugify(tag)}.html">{html.escape(tag.strip())}{n}</a>'
+
 def tag_pills(tags, root=""):
-    return " · ".join(tag_link(t, root) for t in tags)
+    return LABEL_SEP.join(tag_link(t, root) for t in tags)
 
 def category_link(category, root=""):
     slug = slugify(category)
     return f'<a class="category" href="{root}categorias/{slug}.html">{html.escape(category.strip())}</a>'
 
 def category_pills(categories, root=""):
-    return " · ".join(category_link(c, root) for c in categories)
+    return LABEL_SEP.join(category_link(c, root) for c in categories)
 
 def post_labels(post, root=""):
     """Categorias primeiro, depois tags. São taxonomias independentes, com estilo e páginas próprias."""
@@ -485,9 +494,11 @@ def render_post_list(posts_list, root=""):
             cover_alt = html.escape(f'Capa de {post["title"]}', quote=True)
             cover_html = (f'<a class="post-cover" href="{root}posts/{post["slug"]}.html" tabindex="-1" aria-hidden="true">'
                           + picture(f'<img src="{cover_src}" alt="{cover_alt}"{img_attrs(post["cover"])} loading="lazy">', post["cover"], root, SIZES_CARD) + '</a>\n        ')
+        labels = post_labels(post, root)
+        labels_html = f'<span class="labels">{labels}</span>' if labels else ""
         items.append(f'''      <li data-search="{html.escape((post["title"] + " " + post["description"] + " " + " ".join(post["categories"] + post["tags"])).lower(), quote=True)}">
         {cover_html}<div><a href="{root}posts/{post["slug"]}.html">{html.escape(post["title"])}</a> {classification_badge} {development_badge} {authorship_badge}</div>
-        <p class="meta">{format_date(post["date"])}{f' &middot; Por: {html.escape(", ".join(post["authors"]))}' if post["authors"] else ""} &middot; {post["reading"]} min de leitura {post_labels(post, root)}</p>
+        <p class="meta">{format_date(post["date"])}{f' &middot; Por: {html.escape(", ".join(post["authors"]))}' if post["authors"] else ""} &middot; {post["reading"]} min de leitura {labels_html}</p>
         <p class="excerpt">{html.escape(post["description"])}</p>
       </li>''')
     return "\n".join(items)
@@ -865,7 +876,14 @@ def main():
     tags_items = term_items(tag_map, tag_link)
     categories_items = term_items(category_map, category_link)
 
-    tag_cloud = " ".join(tag_link(t) for t in sorted(tag_map.keys()))
+    # Sidebar: tags usadas em 2+ posts, da mais usada para a menos; o resto fica recolhido num <details>
+    # (que navegadores de texto mostram aberto). A lista completa continua na aba Tags.
+    cloud_main = sorted((t for t in tag_map if len(tag_map[t]) > 1), key=lambda t: (-len(tag_map[t]), t.lower()))
+    cloud_rest = sorted((t for t in tag_map if len(tag_map[t]) == 1), key=str.lower)
+    tag_cloud = " ".join(tag_cloud_link(t, len(tag_map[t])) for t in cloud_main)
+    if cloud_rest:
+        tag_cloud += (f'\n            <details class="tag-more"><summary>mais {len(cloud_rest)} tags</summary>'
+                      f'<div class="tag-cloud">{" ".join(tag_cloud_link(t, 1) for t in cloud_rest)}</div></details>')
     category_cloud = " ".join(category_link(c) for c in sorted(category_map.keys()))
     month_names = {
         1: "janeiro", 2: "fevereiro", 3: "março", 4: "abril",

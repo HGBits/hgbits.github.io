@@ -1,6 +1,7 @@
 ---
 title: A Necessidade do Avanço
 date: 2025-04-16
+tags: Liberdade, Privacidade
 updated: 2026-11-06
 description: A liberdade é o único ponto de partida legítimo. ela não é concessão do Estado, nem privilégio de maioria.
 authorship: ai-generated

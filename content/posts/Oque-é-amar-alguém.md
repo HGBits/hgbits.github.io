@@ -1,6 +1,7 @@
 ---
 title: Oque é amar alguém?
 date: 2026-08-07
+tags: Amor, Solidão
 description: Por que me nartirizo tanto?
 authorship: human
 categories: Poesia

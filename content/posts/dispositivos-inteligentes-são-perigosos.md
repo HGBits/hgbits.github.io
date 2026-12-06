@@ -1,6 +1,7 @@
 ---
 title: Dispositivos Inteligentes são Perigosos?
 date: 2026-11-06
+tags: Privacidade, Casa Inteligente
 description: Até que ponto sua casa ainda é sua quando os dispositivos dependem de empresas e serviços de terceiros?
 authorship: ai-assisted
 categories: Notícias

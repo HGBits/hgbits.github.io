@@ -1,6 +1,7 @@
 ---
 title: O Tempo Passa
 date: 2026-08-13
+tags: Tempo, Amor
 description: Vi meus sentimentos tolhidos pelo tempo..
 authorship: human
 categories: Poesia

@@ -4,6 +4,7 @@ date: 2026-11-19
 description: Compartilhar uma máquina Linux não significa compartilhar seus arquivos, credenciais e privilégios. Um guia prático de isolamento e controle de acesso no Arch Linux e NixOS.
 tags: Linux, Segurança, Arch Linux, NixOS, Hardening
 authorship: ai-assisted
+categories: Artigos
 ---
 
 ![Capa do Post](assets/Cyberpunk-Linux-Security-Isolation.png)

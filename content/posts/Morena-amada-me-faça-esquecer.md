@@ -6,6 +6,7 @@ description: Uma canção sobre a dificuldade de esquecer alguém, o peso das le
 classification: public
 breaks: true
 authorship: human
+categories: Música
 ---
 
 ![Capa do Post](assets/Morena-Amada.png)

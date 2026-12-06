@@ -1,6 +1,7 @@
 ---
 title: Drones e seu Potêncial
 date: 2026-11-12
+tags: IA, Privacidade, Drones
 description: Uma exploração sobre o potencial da combinação entre inteligência artificial, anonimização, infraestrutura distribuída e robótica, considerando desde tecnologias atuais de privacidade até data centers espaciais e operações autônomas com drones.
 authorship: ai-generated
 categories: Artigos

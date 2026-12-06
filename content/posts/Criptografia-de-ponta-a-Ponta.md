@@ -1,6 +1,7 @@
 ---
 title: Criptografia de ponta a ponta está ameaçada?
 date: 2026-11-06
+tags: Criptografia, Privacidade, Legislação
 description: A discussão entre a proteção de menores e a criptografia de ponta a ponta levanta uma questão importante: até que ponto devemos abrir mão da privacidade para permitir o monitoramento de nossas comunicações?
 authorship: ai-generated
 categories: Notícias

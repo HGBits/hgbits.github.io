@@ -1,6 +1,7 @@
 ---
 title: Algo Novo
 date: 2026-10-29
+tags: Desenvolvimento, Projetos
 description: Caro diário, eu venho aqui contá-lo algo novo.
 classification: 18+
 authorship: human

@@ -1,6 +1,7 @@
 ---
 title: Eu e Ela
 date: 2025-08-05
+tags: Amor, Infância
 description: Uma poesia sobre a mais desejável do mundo. 
 authorship: human
 categories: Poesia

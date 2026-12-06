@@ -1,6 +1,7 @@
 ---
 title: Empresas dos EUA estão criando um Lock-in
 date: 2026-11-06
+tags: Soberania, Lock-in, Google
 updated: 2026-11-11
 description: A concentração da infraestrutura digital nas mãos de empresas americanas está criando uma dependência tecnológica que pode afetar países inteiros.
 authorship: ai-assisted

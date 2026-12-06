@@ -1,6 +1,7 @@
 ---
 title: O Estado, as corporações e o futuro da liberdade digital
 date: 2026-11-11
+tags: Ciberespaço, Privacidade, Vigilância, Cypherpunk
 description: Quando o poder de vigiar, investigar e atacar no ciberespaço deixa de ser exclusividade dos Estados, precisamos discutir quem realmente controla nossa liberdade digital.
 authorship: ai-assisted
 categories: Notícias

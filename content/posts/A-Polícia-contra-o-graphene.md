@@ -1,6 +1,7 @@
 ---
 title: A Polícia contra o GrapheneOS
 date: 2026-11-11
+tags: GrapheneOS, Privacidade, Vigilância
 description: Um ativista americano, uma tentativa de acesso policial e um sistema operacional capaz de destruir seus próprios dados. Desde quando proteger sua privacidade se tornou motivo de suspeita?
 authorship: ai-assisted
 categories: Notícias
