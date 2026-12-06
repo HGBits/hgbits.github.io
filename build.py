@@ -523,7 +523,7 @@ def build_rss(posts):
       <link>{link}</link>
       <guid>{link}</guid>
       <pubDate>{format_datetime(dt)}</pubDate>
-      <description>{html.escape(p["excerpt"], quote=True)}</description>
+      <description>{html.escape(p["description"], quote=True)}</description>
     </item>''')
     # lastBuildDate = data do post mais recente: o feed só muda quando o conteúdo muda.
     now = format_datetime(max(dates) if dates else datetime.now(timezone.utc))
