@@ -271,6 +271,10 @@ hr { border: none; border-top: 1px solid var(--blue-dim); margin: 1.6rem 0; }
 .sidebar-mark::before { content: "~/"; color: var(--blue); }
 .tag-cloud { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tag-cloud .tag, .tag-cloud .category { margin: 0; }
+.author-list { display: flex; flex-direction: column; gap: .35rem; }
+.author-list .author-link { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; text-decoration: none; }
+.author-list .author-link:hover, .author-list .author-link:focus-visible { color: var(--yellow); }
+.author-list .count { color: var(--fg-dim); font-size: .8em; }
 
 .tag .count { margin-left: .3rem; opacity: .7; font-weight: 700; }
 .tag-more { flex-basis: 100%; margin-top: .2rem; }

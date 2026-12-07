@@ -476,7 +476,14 @@ def post_labels(post, root=""):
     parts = [category_pills(post["categories"], root), tag_pills(post["tags"], root)]
     return " ".join(p for p in parts if p)
 
-def render_post_list(posts_list, root=""):
+def author_link(author, root="", author_slugs=None):
+    slug = (author_slugs or {}).get(author, slugify(author))
+    return f'<a href="{root}autores/{slug}.html">{html.escape(author)}</a>'
+
+def author_byline(authors, root="", author_slugs=None):
+    return ", ".join(author_link(author, root, author_slugs) for author in authors)
+
+def render_post_list(posts_list, root="", author_slugs=None):
     items = []
     for post in posts_list:
         if post["classification"] in {"18+", "adult"}:
@@ -498,7 +505,7 @@ def render_post_list(posts_list, root=""):
         labels_html = f'<span class="labels">{labels}</span>' if labels else ""
         items.append(f'''      <li data-search="{html.escape((post["title"] + " " + post["description"] + " " + " ".join(post["categories"] + post["tags"])).lower(), quote=True)}">
         {cover_html}<div><a href="{root}posts/{post["slug"]}.html">{html.escape(post["title"])}</a> {classification_badge} {development_badge} {authorship_badge}</div>
-        <p class="meta">{format_date(post["date"])}{f' &middot; Por: {html.escape(", ".join(post["authors"]))}' if post["authors"] else ""} &middot; {post["reading"]} min de leitura {labels_html}</p>
+        <p class="meta">{format_date(post["date"])}{f' &middot; Por: {author_byline(post["authors"], root, author_slugs)}' if post["authors"] else ""} &middot; {post["reading"]} min de leitura {labels_html}</p>
         <p class="excerpt">{html.escape(post["description"])}</p>
       </li>''')
     return "\n".join(items)
@@ -678,6 +685,23 @@ def main():
         })
     posts.sort(key=lambda p: p["date"], reverse=True)
 
+    # Índice de autores: inclui todos os nomes declarados no front matter,
+    # inclusive coautores e autores de obras traduzidas ou republicadas.
+    author_map = {}
+    for post in posts:
+        for author in post["authors"]:
+            author_map.setdefault(author, []).append(post)
+    author_slugs = {}
+    used_author_slugs = set()
+    for author in sorted(author_map, key=str.casefold):
+        base = slugify(author)
+        slug, suffix = base, 2
+        while slug in used_author_slugs:
+            slug = f"{base}-{suffix}"
+            suffix += 1
+        used_author_slugs.add(slug)
+        author_slugs[author] = slug
+
     # ---------- gera cada post ----------
     for idx, post in enumerate(posts):
         prev_p = posts[idx + 1] if idx + 1 < len(posts) else None
@@ -736,7 +760,7 @@ def main():
         body = f'''    <article class="article-wrap">
       <header class="post-header">
         <h1>{html.escape(post["title"])}{teen_badge} {development_badge} {post["authorship_badge"]}</h1>
-        <p class="byline">Publicado em: {format_date(post["date"])}{f' &middot; Atualizado em: {format_date(post["updated"])}' if post["updated"] else ''}{f' &middot; Por: {html.escape(", ".join(post["authors"]))}' if post["authors"] else ''} &middot; {post["reading"]} min de leitura</p>
+        <p class="byline">Publicado em: {format_date(post["date"])}{f' &middot; Atualizado em: {format_date(post["updated"])}' if post["updated"] else ''}{f' &middot; Por: {author_byline(post["authors"], "../", author_slugs)}' if post["authors"] else ''} &middot; {post["reading"]} min de leitura</p>
         <p class="tags">{post_labels(post, root="../")}</p>
       </header>
 {toc_html}
@@ -791,7 +815,7 @@ def main():
             body = f'''    <article class="article-wrap">
       <header class="post-header">
         <h1>{html.escape(post["title"])} <span class="adult-badge" aria-label="Classificação indicativa: 18 anos ou mais">+18</span> {development_badge} {post["authorship_badge"]}</h1>
-        <p class="byline">Publicado em: {format_date(post["date"])}{f' &middot; Por: {html.escape(", ".join(post["authors"]))}' if post["authors"] else ''}</p>
+        <p class="byline">Publicado em: {format_date(post["date"])}{f' &middot; Por: {author_byline(post["authors"], "../", author_slugs)}' if post["authors"] else ''}</p>
         <p class="tags">{post_labels(post, root="../")}</p>
       </header>
       <section class="age-gate" id="post-content" data-age-gate
@@ -863,7 +887,7 @@ def main():
             month = 0
         year_map.setdefault(year, {}).setdefault(month, []).append(post)
 
-    posts_items = render_post_list(posts, root="")
+    posts_items = render_post_list(posts, root="", author_slugs=author_slugs)
 
     def term_items(term_map, link_fn):
         return "\n".join(f'''      <li>
@@ -885,6 +909,11 @@ def main():
         tag_cloud += (f'\n            <details class="tag-more"><summary>mais {len(cloud_rest)} tags</summary>'
                       f'<div class="tag-cloud">{" ".join(tag_cloud_link(t, 1) for t in cloud_rest)}</div></details>')
     category_cloud = " ".join(category_link(c) for c in sorted(category_map.keys()))
+    author_cloud = " ".join(
+        f'<a class="author-link" href="autores/{author_slugs[a]}.html">{html.escape(a)}'
+        f'<span class="count">{len(author_map[a])}</span></a>'
+        for a in sorted(author_map, key=str.casefold)
+    )
     month_names = {
         1: "janeiro", 2: "fevereiro", 3: "março", 4: "abril",
         5: "maio", 6: "junho", 7: "julho", 8: "agosto",
@@ -974,6 +1003,10 @@ def main():
           </div>
           <p>{html.escape(SITE_DESCRIPTION)}</p>
           <a href="sobre.html">saiba mais &rarr;</a>
+        </div>
+        <div class="sidebar-card">
+          <h2>autores</h2>
+          <div class="author-list">{author_cloud}</div>
         </div>
         <div class="sidebar-card">
           <h2>categorias</h2>
@@ -1112,6 +1145,30 @@ def main():
         BODY=artes_body,
     )
     (OUT_DIR / "artes.html").write_text(artes_html, encoding="utf-8")
+
+    # ---------- páginas por autor ----------
+    (OUT_DIR / "autores").mkdir(parents=True, exist_ok=True)
+    for author, plist in sorted(author_map.items(), key=lambda item: item[0].casefold()):
+        slug = author_slugs[author]
+        n = len(plist)
+        author_body = f'''    <article class="article-wrap">
+      <h1>autor: {html.escape(author)}</h1>
+      <p class="tagline">{n} {"publicação associada" if n == 1 else "publicações associadas"} a este nome.</p>
+      <ul class="postlist">
+{render_post_list(plist, root="../", author_slugs=author_slugs)}
+      </ul>
+      <p class="colophon"><a href="../index.html">&larr; voltar ao início</a></p>
+    </article>'''
+        author_html = render(
+            TEMPLATE,
+            TITLE=html.escape(f'Autor: {author} :: hgbits', quote=True),
+            DESCRIPTION=html.escape(f'Publicações associadas a {author}.', quote=True),
+            HEAD_EXTRA=head_extra(f"{SITE_URL}/autores/{slug}.html", "website", f"Autor: {author}", f"Publicações associadas a {author}."),
+            YEAR=str(datetime.now().year),
+            ROOT="../",
+            BODY=author_body,
+        )
+        (OUT_DIR / "autores" / f"{slug}.html").write_text(author_html, encoding="utf-8")
 
     # ---------- páginas por tag e por categoria ----------
     for dirname, label, term_map, phrase, desc in (
