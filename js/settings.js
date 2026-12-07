@@ -39,6 +39,40 @@
     });
   });
 
+  var SIDEBAR_KEY = "hgbits-sidebar-layout";
+  var DEFAULT_SIDEBAR = "side";
+  var sidebarLayout = DEFAULT_SIDEBAR;
+
+  function applySidebarLayout(value) {
+    sidebarLayout = value === "mosaic" ? "mosaic" : DEFAULT_SIDEBAR;
+    root.setAttribute("data-sidebar-layout", sidebarLayout);
+    return sidebarLayout;
+  }
+
+  try {
+    var storedSidebarLayout = localStorage.getItem(SIDEBAR_KEY);
+    if (storedSidebarLayout === "side" || storedSidebarLayout === "mosaic") {
+      sidebarLayout = storedSidebarLayout;
+    }
+  } catch (e) {
+    // Armazenamento indisponível: usa a disposição lateral nesta visita.
+  }
+  applySidebarLayout(sidebarLayout);
+
+  var sidebarInputs = document.querySelectorAll('input[name="sidebar-layout"]');
+  sidebarInputs.forEach(function (input) {
+    input.checked = input.value === sidebarLayout;
+    input.addEventListener("change", function () {
+      if (!input.checked) return;
+      applySidebarLayout(input.value);
+      try {
+        localStorage.setItem(SIDEBAR_KEY, sidebarLayout);
+      } catch (e) {
+        // O modo continua aplicado durante esta visita.
+      }
+    });
+  });
+
   var KEY = "hgbits-font-scale";
   var MIN = 80;
   var MAX = 120;

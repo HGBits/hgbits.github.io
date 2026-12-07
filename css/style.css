@@ -275,6 +275,36 @@ hr { border: none; border-top: 1px solid var(--blue-dim); margin: 1.6rem 0; }
   }
 }
 
+
+/* Sidebar em mosaico horizontal: cartões em uma faixa responsiva abaixo do conteúdo. */
+html[data-sidebar-layout="mosaic"] .layout-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+html[data-sidebar-layout="mosaic"] .sidebar {
+  position: static;
+  top: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  align-items: stretch;
+  gap: .85rem;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+}
+html[data-sidebar-layout="mosaic"] .sidebar-card {
+  min-width: 0;
+  height: 100%;
+}
+html[data-sidebar-layout="mosaic"] .sidebar .classification-card {
+  grid-column: span 2;
+}
+@media (max-width: 560px) {
+  html[data-sidebar-layout="mosaic"] .sidebar .classification-card {
+    grid-column: auto;
+  }
+}
+
 .sidebar-card {
   background: var(--bg-card);
   border: 1px solid var(--blue-dim);

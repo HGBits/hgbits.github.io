@@ -1191,6 +1191,22 @@ def main():
           </label>
         </fieldset>
       </section>
+      <section class="settings-panel" aria-labelledby="sidebar-layout-title">
+        <h2 id="sidebar-layout-title">exibição da sidebar</h2>
+        <fieldset class="layout-choice sidebar-layout-choice">
+          <legend>Posicionamento</legend>
+          <label class="layout-option">
+            <input type="radio" name="sidebar-layout" value="side" checked>
+            <span class="layout-option-icon" aria-hidden="true">▯</span>
+            <span><strong>Lateral</strong><small>Coluna ao lado das publicações</small></span>
+          </label>
+          <label class="layout-option">
+            <input type="radio" name="sidebar-layout" value="mosaic">
+            <span class="layout-option-icon" aria-hidden="true">▦</span>
+            <span><strong>Mosaico horizontal</strong><small>Barra de cartões abaixo das publicações</small></span>
+          </label>
+        </fieldset>
+      </section>
     </article>'''
     configuracoes_html = render(
         TEMPLATE,
