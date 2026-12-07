@@ -582,6 +582,7 @@ def build_sitemap(posts, tag_map, category_map):
         return ""
     newest = max((mod(p) for p in posts), default="")
     urls = [(f"{SITE_URL}/", newest), (f"{SITE_URL}/artes.html", newest),
+            (f"{SITE_URL}/configuracoes.html", ""),
             (f"{SITE_URL}/sobre.html", ""), (f"{SITE_URL}/termos.html", ""),
             (f"{SITE_URL}/privacidade.html", "")]
     urls += [(post_url(p["slug"]), mod(p)) for p in posts]
@@ -1154,6 +1155,35 @@ def main():
         BODY=privacidade_body,
     )
     (OUT_DIR / "privacidade.html").write_text(privacidade_html, encoding="utf-8")
+
+    # ---------- configurações ----------
+    configuracoes_body = '''    <article class="article-wrap">
+      <h1>configurações</h1>
+      <p class="tagline">Ajuste a leitura do site ao seu conforto.</p>
+      <section class="settings-panel" aria-labelledby="font-size-title">
+        <h2 id="font-size-title">tamanho da fonte</h2>
+        <div class="font-size-control">
+          <label for="font-size-range">Escala do texto: <output class="font-size-value" id="font-size-value" for="font-size-range">100%</output></label>
+          <input id="font-size-range" type="range" min="80" max="120" step="5" value="100">
+          <div class="font-size-scale" aria-hidden="true"><span>menor</span><span>padrão</span><span>maior</span></div>
+        </div>
+        <div class="settings-actions">
+          <button class="settings-reset" type="button" id="font-size-reset">restaurar padrão</button>
+        </div>
+        <p class="settings-note" id="font-size-status" aria-live="polite">A preferência é salva neste navegador e aplicada às demais páginas.</p>
+      </section>
+    </article>'''
+    configuracoes_html = render(
+        TEMPLATE,
+        TITLE="configurações :: hgbits",
+        DESCRIPTION="Configurações de leitura do site hgbits.",
+        HEAD_EXTRA=head_extra(f"{SITE_URL}/configuracoes.html", "website", "Configurações", "Ajuste o tamanho da fonte do site."),
+        YEAR=str(datetime.now().year),
+        ROOT="",
+        BODY=configuracoes_body,
+    )
+    (OUT_DIR / "configuracoes.html").write_text(configuracoes_html, encoding="utf-8")
+
 
     # ---------- páginas por autor ----------
     (OUT_DIR / "autores").mkdir(parents=True, exist_ok=True)

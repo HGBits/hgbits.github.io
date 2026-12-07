@@ -34,7 +34,7 @@
 
 * { box-sizing: border-box; }
 
-html { background: var(--bg); }
+html { background: var(--bg); font-size: calc(100% * var(--font-scale, 1)); }
 
 body {
   margin: 0;
@@ -150,6 +150,46 @@ a:hover, a:focus-visible { color: var(--yellow); text-decoration-color: var(--ye
 .site-nav { display: flex; gap: 1.3rem; font-size: var(--fs-small); }
 .site-nav a { color: var(--fg-dim); text-decoration: none; }
 .site-nav a:hover, .site-nav a:focus-visible { color: var(--blue); }
+
+
+/* ---------- configurações de leitura ---------- */
+.settings-panel {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.3rem 1.4rem;
+  background: var(--bg-card);
+  border: 1px solid var(--blue-dim);
+  border-radius: 8px;
+}
+.settings-panel h2 { margin-top: 0; }
+.font-size-control { display: grid; gap: .8rem; }
+.font-size-control label { color: var(--fg); font-weight: 700; }
+.font-size-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--yellow);
+  cursor: pointer;
+}
+.font-size-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  color: var(--fg-dim);
+  font-size: var(--fs-small);
+}
+.font-size-value { color: var(--yellow); font-weight: 700; font-variant-numeric: tabular-nums; }
+.settings-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: .8rem; }
+.settings-reset {
+  padding: .5rem .8rem;
+  border: 1px solid var(--blue-dim);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+.settings-reset:hover { border-color: var(--yellow); color: var(--yellow); }
+.settings-note { color: var(--fg-dim); font-size: var(--fs-small); margin: .8rem 0 0; }
 
 /* ---------- corpo da página ---------- */
 .site-shell { flex: 1; display: flex; flex-direction: column; }
