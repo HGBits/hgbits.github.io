@@ -10,14 +10,14 @@
   var root = document.documentElement;
 
   function applyLayout(value) {
-    layout = value === "list" ? "list" : DEFAULT_LAYOUT;
+    layout = ["list", "blocks", "cards"].indexOf(value) !== -1 ? value : DEFAULT_LAYOUT;
     root.setAttribute("data-post-layout", layout);
     return layout;
   }
 
   try {
     var storedLayout = localStorage.getItem(LAYOUT_KEY);
-    if (storedLayout === "list" || storedLayout === "blocks") {
+    if (["list", "blocks", "cards"].indexOf(storedLayout) !== -1) {
       layout = storedLayout;
     }
   } catch (e) {

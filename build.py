@@ -1181,8 +1181,13 @@ def main():
           </label>
           <label class="layout-option">
             <input type="radio" name="post-layout" value="blocks" checked>
+            <span class="layout-option-icon" aria-hidden="true">▤</span>
+            <span><strong>Blocos</strong><small>Publicações em sequência vertical</small></span>
+          </label>
+          <label class="layout-option">
+            <input type="radio" name="post-layout" value="cards">
             <span class="layout-option-icon" aria-hidden="true">▦</span>
-            <span><strong>Blocos</strong><small>Cartões com capas e resumos</small></span>
+            <span><strong>Cards</strong><small>Grade de cartões lado a lado</small></span>
           </label>
         </fieldset>
       </section>
