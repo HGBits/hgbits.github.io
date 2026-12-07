@@ -500,7 +500,8 @@ pre code {
 #tab-posts:checked ~ .tab-labels label[for="tab-posts"],
 #tab-categorias:checked ~ .tab-labels label[for="tab-categorias"],
 #tab-tags:checked  ~ .tab-labels label[for="tab-tags"], 
-#tab-anos:checked  ~ .tab-labels label[for="tab-anos"] {
+#tab-anos:checked  ~ .tab-labels label[for="tab-anos"],
+#tab-artes:checked ~ .tab-labels label[for="tab-artes"] {
   color: var(--yellow);
   border-color: var(--blue-dim);
   background: var(--bg);
@@ -512,7 +513,8 @@ pre code {
 #tab-posts:focus-visible ~ .tab-labels label[for="tab-posts"],
 #tab-categorias:focus-visible ~ .tab-labels label[for="tab-categorias"],
 #tab-tags:focus-visible  ~ .tab-labels label[for="tab-tags"],
-#tab-anos:focus-visible  ~ .tab-labels label[for="tab-anos"] {
+#tab-anos:focus-visible  ~ .tab-labels label[for="tab-anos"],
+#tab-artes:focus-visible ~ .tab-labels label[for="tab-artes"] {
   outline: 2px solid var(--yellow);
   outline-offset: 2px;
 }
@@ -522,7 +524,8 @@ pre code {
 #tab-posts:checked ~ .tab-panels .panel-posts,
 #tab-categorias:checked ~ .tab-panels .panel-categorias,
 #tab-tags:checked  ~ .tab-panels .panel-tags, 
-#tab-anos:checked  ~ .tab-panels .panel-anos {
+#tab-anos:checked  ~ .tab-panels .panel-anos,
+#tab-artes:checked ~ .tab-panels .panel-artes {
   display: block;
 }
 

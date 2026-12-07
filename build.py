@@ -948,6 +948,51 @@ def main():
 
     anos_items = "\n".join(archive_years)
 
+    # ---------- galeria de artes ----------
+    arte_items = []
+    for post in posts:
+        is_adult = post["classification"] in {"18+", "adult"}
+        for img in post["images"]:
+            src_r = resolve_src(img["src"], "").replace('"', "&quot;")
+            alt_safe = html.escape(img["alt"] or "", quote=True)
+            cap = img["caption"] or img["alt"] or ""
+            gallery_caption = image_license_html(img["caption"]) or html.escape(cap)
+            # A capa identificada pelo alt exato "Capa do Post" é uma prévia pública.
+            # As demais imagens de posts +18 não são publicadas (ver restricted_assets).
+            if is_adult and img["alt"] != "Capa do Post":
+                continue
+            image_html = f'''        <a href="posts/{post["slug"]}.html">
+          {picture(f'<img src="{src_r}" alt="{alt_safe}"{img_attrs(img["src"])} loading="lazy">', img["src"], "", SIZES_GRID)}
+        </a>'''
+            card_class = "art-card"
+            arte_items.append(f'''      <figure class="{card_class}">
+{image_html}
+        <figcaption>
+          {html.escape(cap)}<br>
+          <a href="posts/{post["slug"]}.html">{html.escape(post["title"])}</a>
+        </figcaption>
+      </figure>''')
+
+    artes_body = f'''    <article class="article-wrap">
+      <h1>artes</h1>
+      <p class="tagline">Todas as imagens usadas nos posts, num só lugar.</p>
+      <div class="art-grid">
+{chr(10).join(arte_items) if arte_items else "        <p>Nenhuma imagem publicada ainda.</p>"}
+      </div>
+    </article>'''
+
+    artes_html = render(
+        TEMPLATE,
+        TITLE="artes :: hgbits",
+        DESCRIPTION="Galeria de imagens usadas nos posts de hgbits.",
+        HEAD_EXTRA=head_extra(f"{SITE_URL}/artes.html", "website", "artes", "Galeria de imagens dos posts."),
+        YEAR=str(datetime.now().year),
+        ROOT="",
+        BODY=artes_body,
+    )
+    (OUT_DIR / "artes.html").write_text(artes_html, encoding="utf-8")
+
+
     index_body = f'''    <div class="layout-grid">
       <div class="layout-main">
         <section class="hero">
@@ -960,11 +1005,13 @@ def main():
           <input type="radio" name="tabs" id="tab-categorias">
           <input type="radio" name="tabs" id="tab-tags">
           <input type="radio" name="tabs" id="tab-anos">
+          <input type="radio" name="tabs" id="tab-artes">
           <div class="tab-labels">
             <label for="tab-posts">Posts</label>
             <label for="tab-categorias">Categorias</label>
             <label for="tab-tags">Tags</label>
             <label for="tab-anos">Anos</label>
+            <label for="tab-artes">Artes</label>
           </div>
           <div class="tab-panels">
             <section class="tab-panel panel-posts">
@@ -986,6 +1033,12 @@ def main():
               <ul class="taglist">
 {anos_items}
               </ul>
+            </section>
+            <section class="tab-panel panel-artes">
+              <div class="art-grid">
+{chr(10).join(arte_items) if arte_items else "                <p>Nenhuma imagem publicada ainda.</p>"}
+              </div>
+              <p class="colophon"><a href="artes.html">abrir galeria completa</a></p>
             </section>
           </div>
         </div>
@@ -1101,50 +1154,6 @@ def main():
         BODY=privacidade_body,
     )
     (OUT_DIR / "privacidade.html").write_text(privacidade_html, encoding="utf-8")
-
-    # ---------- galeria de artes ----------
-    arte_items = []
-    for post in posts:
-        is_adult = post["classification"] in {"18+", "adult"}
-        for img in post["images"]:
-            src_r = resolve_src(img["src"], "").replace('"', "&quot;")
-            alt_safe = html.escape(img["alt"] or "", quote=True)
-            cap = img["caption"] or img["alt"] or ""
-            gallery_caption = image_license_html(img["caption"]) or html.escape(cap)
-            # A capa identificada pelo alt exato "Capa do Post" é uma prévia pública.
-            # As demais imagens de posts +18 não são publicadas (ver restricted_assets).
-            if is_adult and img["alt"] != "Capa do Post":
-                continue
-            image_html = f'''        <a href="posts/{post["slug"]}.html">
-          {picture(f'<img src="{src_r}" alt="{alt_safe}"{img_attrs(img["src"])} loading="lazy">', img["src"], "", SIZES_GRID)}
-        </a>'''
-            card_class = "art-card"
-            arte_items.append(f'''      <figure class="{card_class}">
-{image_html}
-        <figcaption>
-          {html.escape(cap)}<br>
-          <a href="posts/{post["slug"]}.html">{html.escape(post["title"])}</a>
-        </figcaption>
-      </figure>''')
-
-    artes_body = f'''    <article class="article-wrap">
-      <h1>artes</h1>
-      <p class="tagline">Todas as imagens usadas nos posts, num só lugar.</p>
-      <div class="art-grid">
-{chr(10).join(arte_items) if arte_items else "        <p>Nenhuma imagem publicada ainda.</p>"}
-      </div>
-    </article>'''
-
-    artes_html = render(
-        TEMPLATE,
-        TITLE="artes :: hgbits",
-        DESCRIPTION="Galeria de imagens usadas nos posts de hgbits.",
-        HEAD_EXTRA=head_extra(f"{SITE_URL}/artes.html", "website", "artes", "Galeria de imagens dos posts."),
-        YEAR=str(datetime.now().year),
-        ROOT="",
-        BODY=artes_body,
-    )
-    (OUT_DIR / "artes.html").write_text(artes_html, encoding="utf-8")
 
     # ---------- páginas por autor ----------
     (OUT_DIR / "autores").mkdir(parents=True, exist_ok=True)
