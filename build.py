@@ -1165,12 +1165,10 @@ def main():
         <div class="font-size-control">
           <label for="font-size-range">Escala do texto: <output class="font-size-value" id="font-size-value" for="font-size-range">100%</output></label>
           <input id="font-size-range" type="range" min="80" max="120" step="5" value="100">
-          <div class="font-size-scale" aria-hidden="true"><span>menor</span><span>padrão</span><span>maior</span></div>
         </div>
         <div class="settings-actions">
           <button class="settings-reset" type="button" id="font-size-reset">restaurar padrão</button>
         </div>
-        <p class="settings-note" id="font-size-status" aria-live="polite">A preferência é salva neste navegador e aplicada às demais páginas.</p>
       </section>
     </article>'''
     configuracoes_html = render(
