@@ -328,6 +328,101 @@ hr { border: none; border-top: 1px solid var(--blue-dim); margin: 1.6rem 0; }
 .tag-more > summary:hover, .tag-more > summary:focus-visible { color: var(--blue); }
 .tag-more[open] > summary { margin-bottom: .5rem; }
 
+
+/* ---------- seletor de estilo das listagens ---------- */
+.layout-choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.layout-choice legend {
+  margin-bottom: .7rem;
+  color: var(--fg-dim);
+  font-size: var(--fs-small);
+}
+.layout-option {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-width: 0;
+  padding: .85rem;
+  border: 1px solid var(--blue-dim);
+  border-radius: 5px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.layout-option:has(input:checked) {
+  border-color: var(--yellow);
+  background: var(--blue-glow);
+}
+.layout-option:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.layout-option input {
+  accent-color: var(--yellow);
+  flex: 0 0 auto;
+}
+.layout-option-icon {
+  color: var(--blue);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.layout-option span:last-child {
+  display: grid;
+  gap: .2rem;
+}
+.layout-option strong { color: var(--fg); }
+.layout-option small {
+  color: var(--fg-dim);
+  font-size: .76rem;
+  line-height: 1.35;
+}
+
+/* Modo lista: linhas compactas, sem cartões ou capas em largura total. */
+html[data-post-layout="list"] ul.postlist { gap: 0; }
+html[data-post-layout="list"] ul.postlist li {
+  display: flow-root;
+  padding: .85rem .35rem;
+  border: 0;
+  border-bottom: 1px solid var(--blue-dim);
+  border-radius: 0;
+  background: transparent;
+  transition: background-color .15s ease;
+}
+html[data-post-layout="list"] ul.postlist li:hover {
+  border-color: var(--blue-dim);
+  background: var(--blue-glow);
+  transform: none;
+}
+html[data-post-layout="list"] ul.postlist li:last-child { border-bottom: 0; }
+html[data-post-layout="list"] ul.postlist .post-cover {
+  float: left;
+  width: 104px;
+  margin: .15rem .9rem .35rem 0;
+}
+html[data-post-layout="list"] ul.postlist .post-cover img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 3px;
+}
+html[data-post-layout="list"] ul.postlist .excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: .25rem;
+}
+html[data-post-layout="list"] ul.postlist .meta { margin-top: .3rem; }
+@media (max-width: 480px) {
+  .layout-choice { grid-template-columns: 1fr; }
+  html[data-post-layout="list"] ul.postlist .post-cover { width: 84px; margin-right: .65rem; }
+}
+
 /* ---------- lista de posts em cards ---------- */
 ul.postlist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1rem; }
 ul.postlist li {

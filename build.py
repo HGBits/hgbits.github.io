@@ -1170,6 +1170,22 @@ def main():
           <button class="settings-reset" type="button" id="font-size-reset">restaurar padrão</button>
         </div>
       </section>
+      <section class="settings-panel" aria-labelledby="post-layout-title">
+        <h2 id="post-layout-title">exibição das publicações</h2>
+        <fieldset class="layout-choice">
+          <legend>Estilo de listagem</legend>
+          <label class="layout-option">
+            <input type="radio" name="post-layout" value="list">
+            <span class="layout-option-icon" aria-hidden="true">☷</span>
+            <span><strong>Lista</strong><small>Visual compacto, com foco no texto</small></span>
+          </label>
+          <label class="layout-option">
+            <input type="radio" name="post-layout" value="blocks" checked>
+            <span class="layout-option-icon" aria-hidden="true">▦</span>
+            <span><strong>Blocos</strong><small>Cartões com capas e resumos</small></span>
+          </label>
+        </fieldset>
+      </section>
     </article>'''
     configuracoes_html = render(
         TEMPLATE,

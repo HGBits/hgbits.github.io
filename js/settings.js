@@ -4,12 +4,45 @@
 (function () {
   "use strict";
 
+  var LAYOUT_KEY = "hgbits-post-layout";
+  var DEFAULT_LAYOUT = "blocks";
+  var layout = DEFAULT_LAYOUT;
+  var root = document.documentElement;
+
+  function applyLayout(value) {
+    layout = value === "list" ? "list" : DEFAULT_LAYOUT;
+    root.setAttribute("data-post-layout", layout);
+    return layout;
+  }
+
+  try {
+    var storedLayout = localStorage.getItem(LAYOUT_KEY);
+    if (storedLayout === "list" || storedLayout === "blocks") {
+      layout = storedLayout;
+    }
+  } catch (e) {
+    // Armazenamento indisponível: usa blocos nesta visita.
+  }
+  applyLayout(layout);
+
+  var layoutInputs = document.querySelectorAll('input[name="post-layout"]');
+  layoutInputs.forEach(function (input) {
+    input.checked = input.value === layout;
+    input.addEventListener("change", function () {
+      if (!input.checked) return;
+      applyLayout(input.value);
+      try {
+        localStorage.setItem(LAYOUT_KEY, layout);
+      } catch (e) {
+        // O modo continua aplicado durante esta visita.
+      }
+    });
+  });
+
   var KEY = "hgbits-font-scale";
   var MIN = 80;
   var MAX = 120;
   var DEFAULT = 100;
-  var root = document.documentElement;
-
   function clamp(value) {
     var number = Number(value);
     if (!Number.isFinite(number)) return DEFAULT;
