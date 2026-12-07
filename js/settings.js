@@ -59,6 +59,29 @@
   }
   applySidebarLayout(sidebarLayout);
 
+  var sidebarTrack = document.getElementById("sidebar-track");
+  var sidebarMore = document.querySelector(".sidebar-more");
+  if (sidebarTrack && sidebarMore) {
+    function updateSidebarMore() {
+      var hasMore = sidebarTrack.scrollWidth > sidebarTrack.clientWidth + 2;
+      var atEnd = sidebarTrack.scrollLeft + sidebarTrack.clientWidth >= sidebarTrack.scrollWidth - 2;
+      sidebarMore.hidden = !hasMore;
+      sidebarMore.textContent = atEnd ? "Voltar ao início" : "Ver mais →";
+      sidebarMore.setAttribute("aria-label", atEnd ? "Voltar ao início da sidebar" : "Ver mais cartões da sidebar");
+    }
+
+    sidebarMore.addEventListener("click", function () {
+      var atEnd = sidebarTrack.scrollLeft + sidebarTrack.clientWidth >= sidebarTrack.scrollWidth - 2;
+      sidebarTrack.scrollTo({
+        left: atEnd ? 0 : Math.min(sidebarTrack.scrollLeft + sidebarTrack.clientWidth * 0.85, sidebarTrack.scrollWidth),
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+    });
+    sidebarTrack.addEventListener("scroll", updateSidebarMore, { passive: true });
+    window.addEventListener("resize", updateSidebarMore);
+    updateSidebarMore();
+  }
+
   var sidebarInputs = document.querySelectorAll('input[name="sidebar-layout"]');
   sidebarInputs.forEach(function (input) {
     input.checked = input.value === sidebarLayout;
