@@ -5,7 +5,7 @@ tags: Guia de Leitura, Lista de canais, Libertarianismo, Cypherpunk
 description: Referências e reflexões sobre libertarianismo, cypherpunk, liberdade individual e tecnologia, acompanhadas de críticas e questionamentos.
 updated:
 authorship: human
-categories: Artigos
+categories: Artigos, Guias
 ---
 
 ![Capa do Post](assets/Além-do-Consenso.png)
