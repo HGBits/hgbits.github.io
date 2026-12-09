@@ -8,6 +8,8 @@ updated:
 authorship: human
 ---
 
+![Capa do Post](assets/A-NSA-Te-Monitora-no-Windows.png)
+
 # A NSA Te Monitora no Windows. No Linux, Você Monitora a NSA
 
 > “Não é que não valha a pena. Exige o fator de infecção completa ou descarte operacional. Em caso de uma máquina ser completamente comprometida, ter uma secundária em outro local — e digo local físico separado — pode ser útil para fuga e backup dos dados de operação.”

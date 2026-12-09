@@ -8,6 +8,8 @@ authorship: human
 development: true
 ---
 
+![Capa do Post](assets/The-Future-of-Piracy.png)
+
 # O Futuro da Pirataria, IA e o Colapso do Entretenimento
 
 ## 1. Pirataria com IA: de cópia para criação
