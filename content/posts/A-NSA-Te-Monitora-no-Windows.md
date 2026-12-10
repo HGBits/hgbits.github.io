@@ -131,7 +131,7 @@ Linux não é só resistência. É **ofensiva silenciosa.**
 Se você quer sobreviver no século XXI como operador, resistente, libertário ou apenas ser livre —  
 **aprenda Linux. Domine-o. E desapareça.**
 
----
+![Meme](assets/Windows-meme.webp)
 
 ## Resumo de conceitos discutidos
 

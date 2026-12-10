@@ -37,4 +37,6 @@ Nesse cenário, criptografia não é paranoia. É autonomia.
 
 E a liberdade digital não será preservada pela confiança depositada nas instituições, mas pela capacidade dos indivíduos de não depender inteiramente delas.
 
+![Meme](assets/Meme-FBI.webp)
+
 **Fonte:** [EUA Autorizam Empresas Pprivadas a Realizar Ataques Ciberneticos no Exterior](https://olhardigital.com.br/2026/08/13/pro/eua-autorizam-empresas-privadas-a-realizar-ataques-ciberneticos-no-exterior/)

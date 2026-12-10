@@ -101,7 +101,7 @@ Afinal, se uma atualização consegue derrubar parte de uma infraestrutura da NS
 
 **Não existe software invulnerável. Existe software que ainda não teve sua próxima falha descoberta.**
 
----
+![Meme](assets/Meme-IA.webp)
 
 ## Fontes
 

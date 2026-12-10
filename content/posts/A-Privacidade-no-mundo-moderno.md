@@ -101,6 +101,8 @@ A divulgação do MUSCULAR também provocou uma reação das empresas envolvidas
 
 O caso demonstrou que proteger os dados armazenados em servidores não é suficiente quando as comunicações entre esses servidores também podem ser interceptadas.
 
+![Meme](assets/Meme-snowden.webp)
+
 ### USA Patrioct Act
 
 O decreto que foi assinado pelo presidente George W. Bush logo depois do 11 de setembro de 2001, em 26 de outubro de 2001. permite, entre outras medidas, que órgãos de segurança e de inteligência dos EUA interceptem ligações telefônicas e E-mails de organizações e pessoas supostamente envolvidas com o terrorismo, sem necessidade de qualquer autorizaçãao da justiça, sejam elas estrangeiras ou americanas.
