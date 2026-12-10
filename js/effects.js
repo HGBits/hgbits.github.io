@@ -43,9 +43,9 @@
     var sweepY = 0;
     function drawSweep() {
       var grad = ctx.createLinearGradient(0, sweepY - 50, 0, sweepY + 50);
-      grad.addColorStop(0, "rgba(46, 125, 214, 0)");
-      grad.addColorStop(0.5, "rgba(46, 125, 214, 0.08)");
-      grad.addColorStop(1, "rgba(46, 125, 214, 0)");
+      grad.addColorStop(0, "rgba(0, 168, 255, 0)");
+      grad.addColorStop(0.5, "rgba(0, 168, 255, 0.08)");
+      grad.addColorStop(1, "rgba(0, 168, 255, 0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, sweepY - 50, canvas.width, 100);
       sweepY += 1.5;
