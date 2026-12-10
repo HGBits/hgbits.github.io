@@ -360,6 +360,7 @@ Além das páginas individuais e da página inicial, o gerador cria:
 
 - `sobre.html`: página sobre o autor;
 - `artes.html`: galeria das imagens usadas nas publicações;
+- `arquivo.html`: arquivo cronológico de todos os posts, por ano e mês (âncoras `#ano-AAAA`);
 - páginas em `tags/`: uma página para cada tag;
 - páginas em `categorias/`: uma página para cada categoria;
 - `feed.xml`: feed RSS;

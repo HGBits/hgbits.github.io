@@ -582,6 +582,7 @@ def build_sitemap(posts, tag_map, category_map):
         return ""
     newest = max((mod(p) for p in posts), default="")
     urls = [(f"{SITE_URL}/", newest), (f"{SITE_URL}/artes.html", newest),
+            (f"{SITE_URL}/arquivo.html", newest),
             (f"{SITE_URL}/configuracoes.html", ""),
             (f"{SITE_URL}/sobre.html", ""), (f"{SITE_URL}/termos.html", ""),
             (f"{SITE_URL}/privacidade.html", "")]
@@ -940,7 +941,7 @@ def main():
 {links}
             </ul>
           </section>''')
-        archive_years.append(f'''      <li class="archive-year">
+        archive_years.append(f'''      <li class="archive-year" id="ano-{slugify(year)}">
         <span class="tag">{html.escape(year)}</span>
         <div class="archive-months">
 {chr(10).join(month_groups)}
@@ -992,6 +993,27 @@ def main():
         BODY=artes_body,
     )
     (OUT_DIR / "artes.html").write_text(artes_html, encoding="utf-8")
+
+    # ---------- arquivo.html (todos os posts por ano e mês) ----------
+    arquivo_body = f'''    <article class="article-wrap">
+      <h1>arquivo</h1>
+      <p class="tagline">Todos os posts, por ano e mês.</p>
+      <ul class="taglist">
+{anos_items}
+      </ul>
+      <p class="colophon"><a href="index.html">&larr; voltar ao início</a></p>
+    </article>'''
+
+    arquivo_html = render(
+        TEMPLATE,
+        TITLE="arquivo :: Entre Bytes",
+        DESCRIPTION="Arquivo cronológico de todos os posts, por ano e mês.",
+        HEAD_EXTRA=head_extra(f"{SITE_URL}/arquivo.html", "website", "arquivo", "Arquivo cronológico de todos os posts."),
+        YEAR=str(datetime.now().year),
+        ROOT="",
+        BODY=arquivo_body,
+    )
+    (OUT_DIR / "arquivo.html").write_text(arquivo_html, encoding="utf-8")
 
 
     index_body = f'''    <div class="layout-grid">
@@ -1303,7 +1325,7 @@ def main():
     copy_public_files()
 
     print(f"OK: {len(posts)} posts, {len(tag_map)} tags, {len(category_map)} categorias, index.html, sobre.html, termos.html, privacidade.html, "
-          f"artes.html, {len(tag_map)} páginas de tag, {len(category_map)} páginas de categoria, feed.xml e sitemap.xml gerados.")
+          f"artes.html, arquivo.html, {len(tag_map)} páginas de tag, {len(category_map)} páginas de categoria, feed.xml e sitemap.xml gerados.")
 
 if __name__ == "__main__":
     main()
