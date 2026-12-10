@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 hgbits <https://github.com/HGBits>
 /*
- * search.js — hgbits
+ * search.js — Entre Bytes
  * Busca client-side dos posts, só na index.
  * Regras que este arquivo segue à risca:
  *   1. Progressive enhancement de verdade: o campo de busca é criado
@@ -41,8 +41,18 @@
     input.placeholder = "buscar posts…";
     input.setAttribute("aria-label", "Buscar posts");
 
+    wrap.id = "busca";
     wrap.appendChild(input);
     tabs.parentNode.insertBefore(wrap, tabs);
+
+    // O ícone de busca do header aponta para index.html#busca.
+    function focusFromHash() {
+      if (location.hash !== "#busca") return;
+      wrap.scrollIntoView();
+      input.focus();
+    }
+    window.addEventListener("hashchange", focusFromHash);
+    focusFromHash();
 
     var empty = document.createElement("p");
     empty.className = "search-empty";
