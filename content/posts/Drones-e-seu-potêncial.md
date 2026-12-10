@@ -49,4 +49,6 @@ Essa arquitetura poderia ser relativamente barata e viável, dependendo da escal
 ## Conclusão
 A combinação de inteligência artificial, infraestrutura distribuída, criptografia e robótica abre possibilidades para operações físicas altamente automatizadas, com pouca necessidade de intervenção humana constante, A implicação disso para o uso do cidadão comum, empresas, governos, hackes e organizações criminosas é sem precendentes.
 
+![Meme](assets/Memes-Drones.png)
+
 **Fontes:** [Tor](https://spec.torproject.org/intro/), [I2P](https://i2p.net/en/docs/overview/intro/), [Monero](https://docs.getmonero.org/technical-specs/), [Nasa](https://www.nasa.gov/smallsat-institute/sst-soa/soa-communications/), [Artigo - Online Library](https://onlinelibrary.wiley.com/doi/10.1002/rob.22231), [Revisão Ciêntífica - Science Direct](https://www.sciencedirect.com/org/science/article/pii/S0957409325000070), [GAO](https://www.gao.gov/products/gao-26-109012)

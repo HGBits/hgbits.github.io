@@ -205,6 +205,8 @@ Isso não é controle de acesso. O usuário pode chamar o executável pelo camin
 
 A restrição precisa acontecer no nível do sistema.
 
+![Meme](assets/Meme-AUR.webp)
+
 ### Permissões e grupos
 
 Para um executável específico, é possível utilizar um grupo dedicado:

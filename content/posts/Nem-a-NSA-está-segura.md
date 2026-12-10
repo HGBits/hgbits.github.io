@@ -33,6 +33,8 @@ Ainda assim, existe algo bastante interessante nesse episódio: uma infraestrutu
 
 A tecnologia pode ser sofisticada. Os erros continuam sendo humanos.
 
+![Meme](assets/Meme-Atualizações.webp)
+
 ## Até o Tor pode estar no meio de uma falha
 
 Outro caso recente merece atenção.

@@ -30,6 +30,8 @@ Hackers sérios, agentes de inteligência e whistleblowers usam **várias identi
 
 Essas identidades devem existir em ambientes distintos. Uma opção moderna e viável é o uso de sistemas como o **Qubes OS**, com compartimentos completamente isolados, mantendo cada identidade em uma VM independente.
 
+![Meme](assets/Meme-Hacking.webp)
+
 ---
 
 ## Máquinas secundárias: redundância física
@@ -88,6 +90,8 @@ Snowden usou **Ubuntu** com:
 - Técnicas de compartimentalização.
 
 E foi isso que lhe permitiu **derrubar o maior esquema de vigilância da história moderna — sem ser pego.**
+
+![Meme](assets/Meme-hacker-kali.webp)
 
 ---
 
