@@ -4,7 +4,7 @@ title: Política de Privacidade
 
 **Última atualização: 11 de novembro de 2026**
 
-Esta Política de Privacidade explica como o site **hgbits :: notas**, disponível em [https://hgbits.github.io](https://hgbits.github.io), funciona em relação a dados pessoais e informações técnicas. O site é um blog pessoal estático: não possui sistema próprio de contas, banco de dados de visitantes, formulário de cadastro ou servidor de aplicação administrado pelo mantenedor.
+Esta Política de Privacidade explica como o site **Entre Bytes**, disponível em [https://hgbits.github.io](https://hgbits.github.io), funciona em relação a dados pessoais e informações técnicas. O site é um blog pessoal estático: não possui sistema próprio de contas, banco de dados de visitantes, formulário de cadastro ou servidor de aplicação administrado pelo mantenedor.
 
 ## 1. Responsável pelo tratamento
 

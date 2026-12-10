@@ -33,7 +33,7 @@ TEMPLATE = (ROOT_DIR / "templates" / "page.html").read_text(encoding="utf-8")
 
 # Ajuste aqui se o domínio real do blog for diferente.
 SITE_URL = "https://hgbits.github.io"
-SITE_NAME = "hgbits :: notas"
+SITE_NAME = "Entre Bytes"
 SITE_DESCRIPTION = "Blog pessoal de hgbits — Linux User, Libertário e Gamedev."
 
 MESES = ["", "jan", "fev", "mar", "abr", "mai", "jun",
@@ -856,7 +856,7 @@ def main():
         canonical = post_url(post["slug"])
         html_out = render(
             TEMPLATE,
-            TITLE=html.escape(f'{post["title"]} :: hgbits', quote=True),
+            TITLE=html.escape(f'{post["title"]} :: Entre Bytes', quote=True),
             DESCRIPTION=html.escape(post["description"], quote=True),
             HEAD_EXTRA=head_extra(
                 canonical, "article", post["title"], post["description"],
@@ -984,7 +984,7 @@ def main():
 
     artes_html = render(
         TEMPLATE,
-        TITLE="artes :: hgbits",
+        TITLE="artes :: Entre Bytes",
         DESCRIPTION="Galeria de imagens usadas nos posts de hgbits.",
         HEAD_EXTRA=head_extra(f"{SITE_URL}/artes.html", "website", "artes", "Galeria de imagens dos posts."),
         YEAR=str(datetime.now().year),
@@ -1106,7 +1106,7 @@ def main():
     </article>'''
     sobre_html = render(
         TEMPLATE,
-        TITLE="sobre :: hgbits",
+        TITLE="sobre :: Entre Bytes",
         DESCRIPTION="Sobre hgbits.",
         HEAD_EXTRA=head_extra(f"{SITE_URL}/sobre.html", "website", sobre_title, "Sobre hgbits."),
         YEAR=str(datetime.now().year),
@@ -1126,7 +1126,7 @@ def main():
     </article>'''
     termos_html = render(
         TEMPLATE,
-        TITLE="termos de uso :: hgbits",
+        TITLE="termos de uso :: Entre Bytes",
         DESCRIPTION="Termos de uso do site hgbits.",
         HEAD_EXTRA=head_extra(f"{SITE_URL}/termos.html", "website", termos_title, "Termos de uso do site hgbits."),
         YEAR=str(datetime.now().year),
@@ -1147,7 +1147,7 @@ def main():
     </article>'''
     privacidade_html = render(
         TEMPLATE,
-        TITLE="política de privacidade :: hgbits",
+        TITLE="política de privacidade :: Entre Bytes",
         DESCRIPTION="Política de Privacidade do site hgbits.",
         HEAD_EXTRA=head_extra(f"{SITE_URL}/privacidade.html", "website", privacidade_title, "Política de Privacidade do site hgbits."),
         YEAR=str(datetime.now().year),
@@ -1210,7 +1210,7 @@ def main():
     </article>'''
     configuracoes_html = render(
         TEMPLATE,
-        TITLE="configurações :: hgbits",
+        TITLE="configurações :: Entre Bytes",
         DESCRIPTION="Configurações de leitura do site hgbits.",
         HEAD_EXTRA=head_extra(f"{SITE_URL}/configuracoes.html", "website", "Configurações", "Ajuste o tamanho da fonte do site."),
         YEAR=str(datetime.now().year),
@@ -1235,7 +1235,7 @@ def main():
     </article>'''
         author_html = render(
             TEMPLATE,
-            TITLE=html.escape(f'Autor: {author} :: hgbits', quote=True),
+            TITLE=html.escape(f'Autor: {author} :: Entre Bytes', quote=True),
             DESCRIPTION=html.escape(f'Publicações associadas a {author}.', quote=True),
             HEAD_EXTRA=head_extra(f"{SITE_URL}/autores/{slug}.html", "website", f"Autor: {author}", f"Publicações associadas a {author}."),
             YEAR=str(datetime.now().year),
@@ -1263,7 +1263,7 @@ def main():
     </article>'''
             term_html_out = render(
                 TEMPLATE,
-                TITLE=html.escape(f'{label}: {term} :: hgbits', quote=True),
+                TITLE=html.escape(f'{label}: {term} :: Entre Bytes', quote=True),
                 DESCRIPTION=html.escape(f'{desc} {term}.', quote=True),
                 HEAD_EXTRA=head_extra(f"{SITE_URL}/{dirname}/{slug}.html", "website", f"{label}: {term}", f"{desc} {term}."),
                 YEAR=str(datetime.now().year),
@@ -1285,7 +1285,7 @@ def main():
     </article>'''
     (OUT_DIR / "404.html").write_text(render(
         TEMPLATE,
-        TITLE="página não encontrada :: hgbits",
+        TITLE="página não encontrada :: Entre Bytes",
         DESCRIPTION="Página não encontrada.",
         HEAD_EXTRA='<meta name="robots" content="noindex">',
         YEAR=str(datetime.now().year),

@@ -4,7 +4,7 @@ title: Termos de uso
 
 **Última atualização: 11 de novembro de 2026**
 
-Estes termos estabelecem as condições básicas para acessar e utilizar o site **hgbits :: notas**, disponível em [https://hgbits.github.io](https://hgbits.github.io). Ao acessar ou usar o site, você declara que leu e concorda com estas condições. Em navegadores com JavaScript, um aviso de primeira visita pede a confirmação explícita e registra o aceite no próprio navegador. Esse aviso é um recurso de conveniência: em navegadores de texto (como lynx e w3m), com JavaScript desativado ou sem suporte ao recurso, ele não é exibido, e estes termos valem da mesma forma pelo uso do site. Por isso, um lembrete fixo com links para os termos e a política de privacidade aparece no rodapé de todas as páginas.
+Estes termos estabelecem as condições básicas para acessar e utilizar o site **Entre Bytes**, disponível em [https://hgbits.github.io](https://hgbits.github.io). Ao acessar ou usar o site, você declara que leu e concorda com estas condições. Em navegadores com JavaScript, um aviso de primeira visita pede a confirmação explícita e registra o aceite no próprio navegador. Esse aviso é um recurso de conveniência: em navegadores de texto (como lynx e w3m), com JavaScript desativado ou sem suporte ao recurso, ele não é exibido, e estes termos valem da mesma forma pelo uso do site. Por isso, um lembrete fixo com links para os termos e a política de privacidade aparece no rodapé de todas as páginas.
 
 ## 1. Sobre o site
 

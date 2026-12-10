@@ -4,7 +4,7 @@ These instructions apply to the entire `hgbits.github.io` repository. More speci
 
 ## Project overview
 
-This repository contains **hgbits :: notas**, a personal static blog. The site is generated from Markdown and HTML templates by `build.py`, then published with GitHub Pages.
+This repository contains **Entre Bytes**, a personal static blog. The site is generated from Markdown and HTML templates by `build.py`, then published with GitHub Pages.
 
 The project is intentionally small and dependency-light. Preserve that character instead of introducing frameworks, build systems, or external dependencies without a concrete need.
 

@@ -1,4 +1,4 @@
-# hgbits :: notas
+# Entre Bytes
 
 Blog pessoal estático, gerado a partir de arquivos Markdown por `build.py`.
 
