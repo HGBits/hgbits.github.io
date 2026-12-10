@@ -483,17 +483,21 @@ def author_link(author, root="", author_slugs=None):
 def author_byline(authors, root="", author_slugs=None):
     return ", ".join(author_link(author, root, author_slugs) for author in authors)
 
+def post_badges(post):
+    """Selos de classificação, desenvolvimento e autoria de um post (HTML, cada um possivelmente vazio)."""
+    if post["classification"] in {"18+", "adult"}:
+        classification_badge = '<span class="adult-badge" aria-label="Classificação indicativa: 18 anos ou mais">+18</span>'
+    elif is_teen_post(post):
+        classification_badge = '<span class="teen-badge" aria-label="Classificação indicativa: 14 anos ou mais">+14</span>'
+    else:
+        classification_badge = ""
+    development_badge = '<span class="development-badge" aria-label="Post em desenvolvimento">Em desenvolvimento</span>' if post.get("development") else ""
+    return classification_badge, development_badge, post.get("authorship_badge", "")
+
 def render_post_list(posts_list, root="", author_slugs=None):
     items = []
     for post in posts_list:
-        if post["classification"] in {"18+", "adult"}:
-            classification_badge = '<span class="adult-badge" aria-label="Classificação indicativa: 18 anos ou mais">+18</span>'
-        elif is_teen_post(post):
-            classification_badge = '<span class="teen-badge" aria-label="Classificação indicativa: 14 anos ou mais">+14</span>'
-        else:
-            classification_badge = ""
-        development_badge = '<span class="development-badge" aria-label="Post em desenvolvimento">Em desenvolvimento</span>' if post.get("development") else ""
-        authorship_badge = post.get("authorship_badge", "")
+        classification_badge, development_badge, authorship_badge = post_badges(post)
         # Capas são prévias visuais independentes da classificação do conteúdo.
         cover_html = ""
         if post["cover"]:
@@ -507,6 +511,35 @@ def render_post_list(posts_list, root="", author_slugs=None):
         {cover_html}<div><a href="{root}posts/{post["slug"]}.html">{html.escape(post["title"])}</a> {classification_badge} {development_badge} {authorship_badge}</div>
         <p class="meta">{format_date(post["date"])}{f' &middot; Por: {author_byline(post["authors"], root, author_slugs)}' if post["authors"] else ""} &middot; {post["reading"]} min de leitura {labels_html}</p>
         <p class="excerpt">{html.escape(post["description"])}</p>
+      </li>''')
+    return "\n".join(items)
+
+SIZES_LATEST = "(min-width: 860px) 230px, 94vw"
+
+def render_latest_cards(posts_list, root=""):
+    """Cards da seção \"Últimos artigos\" da home: capa, categoria, título, resumo e meta."""
+    items = []
+    for post in posts_list:
+        classification_badge, development_badge, authorship_badge = post_badges(post)
+        href = f'{root}posts/{post["slug"]}.html'
+        cover_html = ""
+        if post["cover"]:
+            cover_src = html.escape(resolve_src(post["cover"], root), quote=True)
+            cover_alt = html.escape(f'Capa de {post["title"]}', quote=True)
+            cover_html = (f'<a class="card-cover" href="{href}" tabindex="-1" aria-hidden="true">'
+                          + picture(f'<img src="{cover_src}" alt="{cover_alt}"{img_attrs(post["cover"])} loading="lazy">', post["cover"], root, SIZES_LATEST)
+                          + '</a>\n        ')
+        categories = category_pills(post["categories"][:1], root)
+        categories_html = f'<p class="card-labels">{categories}</p>\n          ' if categories else ""
+        iso = html.escape(post["date"], quote=True)
+        badges = " ".join(b for b in (classification_badge, development_badge, authorship_badge) if b)
+        badges_html = f'<p class="card-badges">{badges}</p>\n          ' if badges else ""
+        items.append(f'''      <li class="card">
+        {cover_html}<div class="card-body">
+          {categories_html}<h3><a href="{href}">{html.escape(post["title"])}</a></h3>
+          {badges_html}<p class="excerpt">{html.escape(post["description"])}</p>
+          <p class="card-meta"><time datetime="{iso}">{format_date(post["date"])}</time> <span class="sep-dot" aria-hidden="true">&middot;</span> {post["reading"]} min</p>
+        </div>
       </li>''')
     return "\n".join(items)
 
@@ -1016,13 +1049,38 @@ def main():
     (OUT_DIR / "arquivo.html").write_text(arquivo_html, encoding="utf-8")
 
 
-    index_body = f'''    <div class="layout-grid">
+    latest_cards = render_latest_cards(posts[:3])
+    index_body = f'''    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art">
+        <picture>
+          <source type="image/webp" srcset="assets/web/Bytes-Hero-1132.webp" sizes="1132px">
+          <img src="assets/Bytes-Hero.png" alt="Bytes, a fursona do autor, de capuz preto e amarelo e fones de ouvido, diante da lua e de uma cidade à noite" width="1132" height="280" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+      <div class="hero-copy">
+        <h1 id="hero-title">Entre <b>Bytes</b></h1>
+        <p class="tagline">Linux User, Libertário e Gamedev.</p>
+        <a class="btn" href="#ultimos">Explore o blog <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+
+    <div class="layout-grid">
       <div class="layout-main">
-        <section class="hero">
-          <h1>notas de hgbits</h1>
-          <p class="tagline">Linux User, Libertário e Gamedev.</p>
+        <section class="latest" id="ultimos" aria-labelledby="ultimos-title">
+          <div class="section-head">
+            <h2 id="ultimos-title"><span class="slashes" aria-hidden="true"></span>Últimos artigos</h2>
+            <a class="section-link" href="#todos">Ver todos os posts <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <ul class="latest-list">
+{latest_cards}
+          </ul>
         </section>
 
+        <section class="all-posts" id="todos" aria-labelledby="todos-title">
+        <div class="section-head">
+          <h2 id="todos-title"><span class="slashes" aria-hidden="true"></span>Todos os posts</h2>
+          <a class="section-link" href="arquivo.html">Arquivo por ano e mês <span aria-hidden="true">&rarr;</span></a>
+        </div>
         <div class="tabs">
           <input type="radio" name="tabs" id="tab-posts" checked>
           <input type="radio" name="tabs" id="tab-categorias">
@@ -1065,6 +1123,7 @@ def main():
             </section>
           </div>
         </div>
+        </section>
 
         <p class="colophon">{len(posts)} posts &middot; gerado por build.py a partir de Markdown, sem CDN</p>
       </div>
