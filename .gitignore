@@ -26,3 +26,10 @@ Thumbs.db
 # Gerados localmente
 feed.xml
 sitemap.xml
+
+# Diretórios reservados para desenvolvimento
+assets/development/*
+!assets/development/.gitkeep
+
+content/development/*
+!content/development/.gitkeep
