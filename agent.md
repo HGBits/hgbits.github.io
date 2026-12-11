@@ -14,8 +14,8 @@ The project is intentionally small and dependency-light. Preserve that character
 - `content/posts/`: individual blog posts in Markdown. Read `content/posts/agent.md` before editing or creating posts.
 - `content/sobre.md`, `content/termos.md`, `content/privacidade.md`: source content for the corresponding site pages.
 - `templates/page.html`: shared HTML page template.
-- `css/`: site styles.
-- `js/`: browser-side behavior.
+- `css/`: site styles. Brand palette tokens live in `:root` of `css/style.css` (`#0B0B0B`, `#1A1A1A`, `#E8E8EB`, `#FFD600`, `#00A8FF`); the site is dark-only by design.
+- `js/`: browser-side behavior. Every script is a progressive enhancement and must fail silently; pages must stay readable without CSS or JavaScript (lynx/w3m). `js/effects.js` (CRT overlay) is intentionally kept.
 - `assets/`: images and other static assets used by the site.
 - `.github/workflows/build.yml`: automated build and GitHub Pages deployment.
 - `README.md`: user-facing documentation for authoring and maintaining the site.

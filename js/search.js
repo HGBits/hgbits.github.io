@@ -41,18 +41,24 @@
     input.placeholder = "buscar posts…";
     input.setAttribute("aria-label", "Buscar posts");
 
-    wrap.id = "busca";
     wrap.appendChild(input);
     tabs.parentNode.insertBefore(wrap, tabs);
 
-    // O ícone de busca do header aponta para index.html#busca.
+    // O ícone de busca do header aponta para index.html#busca (âncora estática no HTML;
+    // sem JS ela só leva à seção "Todos os posts", onde não há campo).
     function focusFromHash() {
       if (location.hash !== "#busca") return;
       wrap.scrollIntoView();
       input.focus();
     }
     window.addEventListener("hashchange", focusFromHash);
-    focusFromHash();
+    // Na carga inicial o navegador processa o fragmento depois deste script e limpa o foco;
+    // por isso o foco inicial espera o load.
+    if (document.readyState === "complete") {
+      setTimeout(focusFromHash, 0);
+    } else {
+      window.addEventListener("load", function () { setTimeout(focusFromHash, 0); });
+    }
 
     var empty = document.createElement("p");
     empty.className = "search-empty";

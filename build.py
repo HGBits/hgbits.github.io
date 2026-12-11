@@ -1101,6 +1101,7 @@ def main():
         </section>
 
         <section class="all-posts" id="todos" aria-labelledby="todos-title">
+        <span id="busca"></span>
         <div class="section-head">
           <h2 id="todos-title"><span class="slashes" aria-hidden="true"></span>Todos os posts</h2>
           <a class="section-link" href="arquivo.html">Arquivo por ano e mês <span aria-hidden="true">&rarr;</span></a>

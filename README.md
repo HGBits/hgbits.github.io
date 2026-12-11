@@ -27,6 +27,17 @@ python build.py
 python -m http.server -d _site 8000   # http://localhost:8000
 ```
 
+## Interface do site
+
+A interface usa só HTML, CSS e JavaScript próprios, sem CDN, sem fontes externas e sem dependências. Tudo precisa continuar legível sem CSS e sem JavaScript (lynx, w3m): o HTML segue a ordem header → conteúdo → sidebar → rodapé, e os recursos de JS são apenas melhorias progressivas.
+
+- **Paleta da marca** (`:root` em `css/style.css`): `#0B0B0B` (fundo), `#1A1A1A` (cards), `#E8E8EB` (texto), `#FFD600` (amarelo, acento principal) e `#00A8FF` (azul, links). `--line` é a divisória neutra e `--blue-dim`, o azul apagado. O site é só escuro, sem tema claro.
+- **Header e rodapé** ficam em `templates/page.html`. O menu é `início · artigos · artes · sobre · arquivo · mais`; o "mais" é um `<details>` sem JS. `js/nav.js` só marca o item atual com `aria-current="page"`. O ícone de lupa leva a `index.html#busca`, e `js/search.js` foca o campo ao chegar nessa âncora.
+- **Home** (`index_body` no `build.py`): hero com `assets/Bytes-Hero.png` (variante WebP em `assets/web/Bytes-Hero-1132.webp`), "Últimos artigos" com os 3 posts mais recentes, e a seção "Todos os posts" com as abas CSS-only (posts, categorias, tags, anos, artes) e a busca.
+- **Sidebar**: Bem-vindo, Categorias (ícone por slug em `CATEGORY_ICONS`; categoria nova usa o ícone de pasta), Anos (links para `arquivo.html#ano-AAAA`), Tags, Autores e Classificação indicativa. Os modos "lateral" e "mosaico" escolhidos em `configuracoes.html` continuam funcionando; o mosaico usa o `#sidebar-track` e o botão `.sidebar-more` emitidos pelo `build.py`.
+- **Efeito CRT**: `js/effects.js` continua ativo e puramente decorativo (varredura azul e scanlines, estáticas com `prefers-reduced-motion`).
+- **Arquivo**: `arquivo.html` lista todos os posts por ano e mês.
+
 ## Front matter
 
 O front matter é um bloco opcional no início de cada arquivo Markdown, delimitado por duas linhas com três hífens (`---`). Ele contém metadados usados pelo gerador para montar títulos, datas, listagens, categorias, tags e restrição etária.
