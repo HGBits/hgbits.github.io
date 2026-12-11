@@ -484,6 +484,13 @@ CATEGORY_ICONS = {
     "noticias": '<path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Z"/><path d="M17 8h3v9a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4"/>',
     "musica": '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
     "guias": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+    "tecnologia": '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3"/><path d="M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+    "programacao": '<path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/>',
+    "hardware": '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/><path d="M7 2v3M12 2v3M17 2v3M7 19v3M12 19v3M17 19v3"/>',
+    "linux": '<path d="M12 3c-3.3 0-5 2.8-5 6v3c-1.5 1-2.5 2.5-2.5 4.5 0 2.2 1.5 3.5 3.5 3.5 1.2 0 2.2-.5 4-.5s2.8.5 4 .5c2 0 3.5-1.3 3.5-3.5 0-2-1-3.5-2.5-4.5V9c0-3.2-1.7-6-5-6z"/><path d="M9 10h.01M15 10h.01M10 14c1.3 1 2.7 1 4 0M9 17h.01M15 17h.01"/>',
+    "filosofia": '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3z"/><path d="M9 9h6M9 12h6M9 15h4"/><path d="M8 6c1-1 2.5-1.5 4-1.5S15 5 16 6"/>',
+    "tutoriais": '<path d="M3 5.5c3-1.5 6-1 9 1 3-2 6-2.5 9-1v13c-3-1.5-6-1-9 1-3-2-6-2.5-9-1v-13z"/><path d="M12 6.5v13M6 9h3M6 12h3M15 9h3M15 12h3"/>',
+    "seguranca": '<path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8a2 2 0 0 1 4 0v2"/>',
 }
 CATEGORY_ICON_DEFAULT = '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/>'
 
