@@ -557,8 +557,11 @@ html[data-sidebar-layout="mosaic"] .sidebar {
   order: -1;
   display: block;
   min-width: 0;
+  max-height: none;
+  margin-bottom: 1.2rem;
   padding: 0;
   position: relative;
+  overflow: visible;
 }
 html[data-sidebar-layout="mosaic"] .sidebar-track {
   display: grid;
@@ -645,13 +648,49 @@ html[data-sidebar-layout="mosaic"] .sidebar-more[hidden] {
   }
 }
 
+/* trilho dos cards: no modo "side" é uma coluna; no mosaico o CSS mais abaixo o vira grade rolável */
+.sidebar-track { display: flex; flex-direction: column; gap: 1.3rem; min-width: 0; }
 .sidebar-card {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 1.2rem 1.3rem;
 }
-.sidebar-card h2 { margin: 0 0 .7rem; font-size: var(--fs-h3); }
+.sidebar-card h2 {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 .8rem;
+  font-size: var(--fs-h3);
+}
+.sidebar-welcome .btn { margin-top: .2rem; }
+
+/* categorias (com ícone) e anos: listas simples, legíveis também sem CSS */
+.cat-list, .year-list { display: grid; gap: .1rem; margin: 0; padding: 0; list-style: none; }
+.cat-list a, .year-list a {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 36px;
+  color: var(--blue);
+  text-decoration: none;
+}
+.cat-list a:hover, .cat-list a:focus-visible,
+.year-list a:hover, .year-list a:focus-visible { color: var(--yellow); }
+.cat-icon {
+  width: 18px; height: 18px; flex: 0 0 18px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.cat-name { flex: 1; min-width: 0; }
+.cat-list .count, .year-list .count {
+  margin-left: auto;
+  color: var(--fg-dim);
+  font-size: .8em;
+  font-variant-numeric: tabular-nums;
+}
+.year-list .year-name { font-weight: 700; }
 .sidebar-card p { font-size: var(--fs-small); color: var(--fg-dim); margin: 0 0 .8rem; }
 .sidebar-profile {
   display: flex;

@@ -476,6 +476,21 @@ def post_labels(post, root=""):
     parts = [category_pills(post["categories"], root), tag_pills(post["tags"], root)]
     return " ".join(p for p in parts if p)
 
+# Ícones da sidebar por slug de categoria (SVG 24x24, só traço). Categoria sem ícone próprio usa "pasta".
+CATEGORY_ICONS = {
+    "artigos": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    "diario": '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+    "poesia": '<path d="M20 4c-6 0-12 4-12 11v3h3c7 0 9-6 9-14Z"/><path d="M4 20 14 10"/>',
+    "noticias": '<path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Z"/><path d="M17 8h3v9a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4"/>',
+    "musica": '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+    "guias": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+}
+CATEGORY_ICON_DEFAULT = '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/>'
+
+def category_icon(category):
+    paths = CATEGORY_ICONS.get(slugify(category), CATEGORY_ICON_DEFAULT)
+    return f'<svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true">{paths}</svg>'
+
 def author_link(author, root="", author_slugs=None):
     slug = (author_slugs or {}).get(author, slugify(author))
     return f'<a href="{root}autores/{slug}.html">{html.escape(author)}</a>'
@@ -943,7 +958,11 @@ def main():
     if cloud_rest:
         tag_cloud += (f'\n            <details class="tag-more"><summary>mais {len(cloud_rest)} tags</summary>'
                       f'<div class="tag-cloud">{" ".join(tag_cloud_link(t, 1) for t in cloud_rest)}</div></details>')
-    category_cloud = " ".join(category_link(c) for c in sorted(category_map.keys()))
+    category_list = "\n".join(
+        f'            <li><a href="categorias/{slugify(c)}.html">{category_icon(c)}'
+        f'<span class="cat-name">{html.escape(c.strip())}</span><span class="count">{len(category_map[c])}</span></a></li>'
+        for c in sorted(category_map, key=lambda c: (-len(category_map[c]), c.casefold()))
+    )
     author_cloud = " ".join(
         f'<a class="author-link" href="autores/{author_slugs[a]}.html">{html.escape(a)}'
         f'<span class="count">{len(author_map[a])}</span></a>'
@@ -982,6 +1001,11 @@ def main():
       </li>''')
 
     anos_items = "\n".join(archive_years)
+    year_list = "\n".join(
+        f'            <li><a href="arquivo.html#ano-{slugify(y)}"><span class="year-name">{html.escape(y)}</span>'
+        f'<span class="count">{sum(len(v) for v in year_map[y].values())}</span></a></li>'
+        for y in years_sorted
+    )
 
     # ---------- galeria de artes ----------
     arte_items = []
@@ -1128,31 +1152,41 @@ def main():
         <p class="colophon">{len(posts)} posts &middot; gerado por build.py a partir de Markdown, sem CDN</p>
       </div>
 
-      <aside class="sidebar">
-        <div class="sidebar-card">
+      <aside class="sidebar" aria-label="barra lateral">
+        <div class="sidebar-track" id="sidebar-track">
+        <div class="sidebar-card sidebar-welcome">
+          <h2><span class="slashes" aria-hidden="true"></span>Bem-vindo!</h2>
           <div class="sidebar-profile">
             <div class="sidebar-avatar">
-              {picture('<img src="assets/avatar.jpg" alt="Foto de hgbits" width="44" height="44" loading="lazy">', "assets/avatar.jpg", "", "44px")}
+              {picture('<img src="assets/avatar.jpg" alt="Foto de hgbits" width="56" height="56" loading="lazy">', "assets/avatar.jpg", "", "56px")}
             </div>
             <p class="sidebar-mark">hgbits</p>
           </div>
           <p>{html.escape(SITE_DESCRIPTION)}</p>
-          <a href="sobre.html">saiba mais &rarr;</a>
+          <a class="btn" href="sobre.html">Sobre o autor <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="sidebar-card">
-          <h2>autores</h2>
-          <div class="author-list">{author_cloud}</div>
+          <h2><span class="slashes" aria-hidden="true"></span>Categorias</h2>
+          <ul class="cat-list">
+{category_list}
+          </ul>
         </div>
         <div class="sidebar-card">
-          <h2>categorias</h2>
-          <div class="tag-cloud">{category_cloud}</div>
+          <h2><span class="slashes" aria-hidden="true"></span>Anos</h2>
+          <ul class="year-list">
+{year_list}
+          </ul>
         </div>
         <div class="sidebar-card">
-          <h2>tags</h2>
+          <h2><span class="slashes" aria-hidden="true"></span>Tags</h2>
           <div class="tag-cloud">{tag_cloud}</div>
         </div>
+        <div class="sidebar-card">
+          <h2><span class="slashes" aria-hidden="true"></span>Autores</h2>
+          <div class="author-list">{author_cloud}</div>
+        </div>
         <section class="sidebar-card classification-card" aria-labelledby="classification-title">
-          <h2 id="classification-title">classificação indicativa</h2>
+          <h2 id="classification-title"><span class="slashes" aria-hidden="true"></span>Classificação indicativa</h2>
           <div class="classification-entry">
             <span class="adult-badge">+18</span>
             <p>Publicações com conteúdo mais pesado, que pode abordar sexo, ansiedade, coação sexual, prostituição, depressão ou violência.</p>
@@ -1162,6 +1196,8 @@ def main():
             <p>Publicações que podem conter xingamentos, bullying, medo, preconceito e insinuações sexuais leves, sem conteúdo explícito.</p>
           </div>
         </section>
+        </div>
+        <button class="sidebar-more" type="button" hidden>Ver mais &rarr;</button>
       </aside>
     </div>'''
 
