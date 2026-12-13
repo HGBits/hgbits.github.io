@@ -1087,7 +1087,7 @@ def main():
       <div class="wallpapers-grid">
 {chr(10).join(wallpaper_items) if wallpaper_items else "        <p>Nenhum wallpaper publicado ainda.</p>"}
       </div>
-    </article>\'''
+    </article>'''
 
     wallpapers_html = render(
         TEMPLATE,
