@@ -1070,7 +1070,7 @@ def main():
         name = f"Wallpaper {index:02d}"
         size = image_size(src)
         resolution = f"{size[0]} × {size[1]}" if size else "imagem original"
-        wallpaper_items.append(f\'''      <figure class="wallpaper-card">
+        wallpaper_items.append(f'''      <figure class="wallpaper-card">
         <a class="wallpaper-preview" href="{src_r}" target="_blank" rel="noopener">
           <img src="{src_r}" alt="{name}"{img_attrs(src)} loading="lazy">
         </a>
@@ -1079,9 +1079,9 @@ def main():
           <span class="wallpaper-resolution">{resolution}</span>
           <a class="wallpaper-download" href="{src_r}" download>baixar <span aria-hidden="true">↓</span></a>
         </figcaption>
-      </figure>\''')
+      </figure>''')
 
-    wallpapers_body = f\'''    <article class="wallpapers-page">
+    wallpapers_body = f'''    <article class="wallpapers-page">
       <h1>wallpapers</h1>
       <p class="tagline">Imagens para levar um pouco do Entre Bytes para a sua área de trabalho.</p>
       <div class="wallpapers-grid">
