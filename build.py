@@ -1445,14 +1445,28 @@ def main():
 
     # ---------- 404.html (GitHub Pages serve este arquivo em URLs inexistentes) ----------
     # ROOT="/" porque a página é servida em qualquer caminho.
-    not_found_body = '''    <article class="article-wrap">
-      <h1>página não encontrada</h1>
-      <p class="tagline">Esse endereço não existe (ou foi movido).</p>
-      <p><a href="/index.html">&larr; voltar pra todos os posts</a></p>
-    </article>'''
+    not_found_body = '''    <section class="notfound" aria-labelledby="notfound-title">
+      <div class="notfound-art">
+        <picture>
+          <source type="image/webp" srcset="/assets/web/Bytes-404-320.webp 320w, /assets/web/Bytes-404-640.webp 640w, /assets/web/Bytes-404-1060.webp 1060w" sizes="(min-width: 860px) 520px, 90vw">
+          <img src="/assets/Bytes-404.png" alt="Bytes, a fursona do autor, de capuz preto e amarelo e fones de ouvido, sentado com o rosto apoiado na mão, entediado" width="1060" height="805" decoding="async">
+        </picture>
+      </div>
+      <div class="notfound-copy">
+        <p class="notfound-bubble"><b>Ops...</b> Parece que você se perdeu por aqui.</p>
+        <p class="notfound-code" data-text="404">404</p>
+        <h1 id="notfound-title">Página <b>não encontrada</b></h1>
+        <p class="notfound-text">A página que você está procurando pode ter sido removida, renomeada ou nunca existido.</p>
+        <p class="notfound-actions">
+          <a class="btn" href="/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Voltar para o início</a>
+          <a class="btn btn-ghost" href="/arquivo.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Explorar o site</a>
+        </p>
+        <p class="colophon">Ou <a href="/index.html#busca">busque um post</a> pelo título ou pela tag.</p>
+      </div>
+    </section>'''
     (OUT_DIR / "404.html").write_text(render(
         TEMPLATE,
-        TITLE="página não encontrada :: Entre Bytes",
+        TITLE="404: página não encontrada :: Entre Bytes",
         DESCRIPTION="Página não encontrada.",
         HEAD_EXTRA='<meta name="robots" content="noindex">',
         YEAR=str(datetime.now().year),

@@ -430,6 +430,134 @@ ul.postlist li::before, ul.postlist li::after {
   .hero h1::after { animation: none; }
 }
 
+/* ---------- página 404 ---------- */
+/* Texto e botões são HTML; a arte (assets/Bytes-404.png) é só ilustração. Sem CSS a página
+   continua legível: "404", título, explicação e dois links. */
+.notfound {
+  position: relative;
+  display: grid;
+  gap: 1.2rem 2.4rem;
+  align-items: center;
+  margin: 0 auto;
+  padding: 1.6rem 0 2.4rem;
+  isolation: isolate;
+}
+/* marca-d'água da raposa, bem apagada, atrás da arte */
+.notfound::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0; left: 0;
+  width: min(34%, 220px);
+  aspect-ratio: 447 / 558;
+  background: url("../assets/bytes_logo_raposa.svg") center / contain no-repeat;
+  opacity: .07;
+  pointer-events: none;
+}
+/* faixa de alerta, como no rodapé do mockup */
+.notfound::after {
+  content: "";
+  display: block;
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--yellow) 0 10px, transparent 10px 22px);
+  opacity: .8;
+}
+.notfound-art { max-width: 520px; margin: 0 auto; }
+.notfound-art img { display: block; width: 100%; height: auto; }
+.notfound-copy { min-width: 0; }
+
+.notfound-bubble {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 1.4rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--yellow);
+  border-radius: 3px;
+  background: rgba(11, 11, 11, .7);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+.notfound-bubble b { display: block; color: var(--yellow); font-size: var(--fs-body); }
+/* ponta do balão, apontando para o Bytes */
+.notfound-bubble::before,
+.notfound-bubble::after {
+  content: "";
+  position: absolute;
+  left: 1.4rem;
+  top: 100%;
+  border: solid transparent;
+}
+.notfound-bubble::before { border-width: 11px 9px 0 0; border-top-color: var(--yellow); }
+.notfound-bubble::after  { border-width: 9px 7px 0 0; border-top-color: var(--bg); left: calc(1.4rem + 1px); }
+
+.notfound-code {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 .2rem;
+  font-size: clamp(4.5rem, 2.6rem + 10vw, 9.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--fg);
+}
+/* glitch: camadas amarela e azul deslocadas; o texto "404" original continua no HTML */
+.notfound-code::before,
+.notfound-code::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.notfound-code::before {
+  color: var(--yellow);
+  clip-path: inset(18% 0 58% 0);
+  transform: translateX(-.05em);
+  animation: notfound-glitch-a 3.2s steps(1) infinite;
+}
+.notfound-code::after {
+  color: var(--blue);
+  clip-path: inset(62% 0 12% 0);
+  transform: translateX(.05em);
+  animation: notfound-glitch-b 2.7s steps(1) infinite;
+}
+@keyframes notfound-glitch-a {
+  0%, 82%, 100% { clip-path: inset(18% 0 58% 0); transform: translateX(-.05em); }
+  84% { clip-path: inset(40% 0 30% 0); transform: translateX(.06em); }
+  90% { clip-path: inset(8% 0 76% 0); transform: translateX(-.08em); }
+}
+@keyframes notfound-glitch-b {
+  0%, 70%, 100% { clip-path: inset(62% 0 12% 0); transform: translateX(.05em); }
+  73% { clip-path: inset(48% 0 28% 0); transform: translateX(-.07em); }
+  78% { clip-path: inset(80% 0 4% 0); transform: translateX(.08em); }
+}
+
+.notfound h1 { margin: 0 0 .8rem; font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem); font-weight: 800; line-height: 1.15; }
+.notfound h1 b { color: var(--yellow); font-weight: inherit; }
+.notfound-text { max-width: 44ch; margin: 0 0 1.4rem; color: var(--fg-dim); }
+.notfound-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 0 0 1rem; }
+.notfound .btn svg {
+  flex: none;
+  width: 1.15em; height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btn-ghost { border-color: var(--line); color: var(--fg); }
+.btn-ghost:hover, .btn-ghost:focus-visible { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.notfound .colophon { margin-top: 0; }
+
+@media (min-width: 860px) {
+  .notfound { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); padding-top: 2.2rem; }
+  .notfound-art { margin: 0; }
+  .notfound::after { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notfound-code::before, .notfound-code::after { animation: none; }
+}
+
 /* ---------- últimos artigos (cards da home) ---------- */
 .latest { margin-bottom: 2.6rem; }
 .latest-list {
