@@ -7,7 +7,7 @@ authorship: human
 categories: Artigos
 ---
 
-![Capa do Post](assets/Seu-sistema-operacional-está-matando-seu-hardware.jpg)
+![Capa do Post](assets/capas/Seu-sistema-operacional-está-matando-seu-hardware.jpg)
 
 Ao longo do tempo, além das mudanças no software, também existem melhorias no hardware.
 

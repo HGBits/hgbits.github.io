@@ -7,7 +7,7 @@ authorship: ai-assisted
 categories: Artigos
 ---
 
-![Capa do Post](assets/Menos-Exposição--Mais-Controle.png)
+![Capa do Post](assets/capas/Menos-Exposição--Mais-Controle.png)
 
 # Menos exposição, mais controle
 

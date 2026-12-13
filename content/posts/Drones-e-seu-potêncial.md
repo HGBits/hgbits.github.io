@@ -7,7 +7,7 @@ authorship: ai-generated
 categories: Artigos
 ---
 
-![Capa do Post](assets/Drones-e-seu-Potencial.png)
+![Capa do Post](assets/capas/Drones-e-seu-Potencial.png)
 
 ## Introdução
 Eu quero falar sobre algumas possibilidades para o futuro que poucas pessoas, neste momento, pararam para calcular.

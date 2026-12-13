@@ -296,13 +296,14 @@ Blocos de código cercados por três crases são ignorados na coleta de imagens 
 
 ## Imagens
 
-As imagens dos posts ficam, por convenção, no diretório `assets/` na raiz do projeto. Por exemplo:
+As capas dos posts ficam em `assets/capas/`; imagens auxiliares e demais recursos dos posts ficam em `assets/`. Os caminhos são sempre relativos à raiz do projeto. Por exemplo:
 
 ```text
 assets/
 ├── avatar.jpg
 ├── screenshot.png
-└── ilustracao.webp
+└── capas/
+    └── nome-da-capa.png
 ```
 
 Use a sintaxe de imagem do Markdown no corpo do post:
@@ -338,7 +339,7 @@ O resolvedor mantém caminhos absolutos e URLs externas sem alterações, inclui
 - URLs iniciadas por `//`;
 - caminhos iniciados por `/`, relativos à raiz do domínio.
 
-Prefira armazenar imagens do próprio blog em `assets/`. Imagens externas dependem da disponibilidade do servidor de terceiros.
+Prefira armazenar capas em `assets/capas/` e imagens auxiliares em `assets/`. Imagens externas dependem da disponibilidade do servidor de terceiros.
 
 ### Como as imagens são processadas
 
@@ -350,14 +351,14 @@ O mecanismo de imagens tem três etapas:
 
 ### Otimização de imagens (WebP responsivo)
 
-As imagens originais de `assets/` são pesadas (capas de ~2 MB). Para o navegador baixar bem menos, rode uma vez, localmente, depois de adicionar ou trocar imagens:
+As imagens originais de `assets/` e `assets/capas/` podem ser pesadas (capas de ~2 MB). Para o navegador baixar bem menos, rode uma vez, localmente, depois de adicionar ou trocar imagens:
 
 ```bash
 pip install pillow        # ou: sudo pacman -S python-pillow
 python tools/optimize_images.py
 ```
 
-O script cria `assets/web/<nome>-320.webp`, `-640.webp` e `-1200.webp` (sem ampliar; só larguras menores que a original). Faça commit dessa pasta. Quando as variantes existem, o `build.py` envolve a imagem em `<picture>` com `srcset`/`sizes` e mantém a `<img>` original como fallback; sem elas nada muda. O `og:image` continua apontando para o original. O Pillow é só da ferramenta: o build segue sem dependências, e o CI não precisa dele. O `build.py` também grava `width` e `height` em toda imagem local PNG/JPEG/GIF, lendo o cabeçalho do arquivo, para evitar salto de layout.
+O script cria `assets/web/<nome>-320.webp`, `-640.webp` e `-1200.webp` para imagens nas duas pastas (sem ampliar; só larguras menores que a original). Faça commit dessa pasta. Quando as variantes existem, o `build.py` envolve a imagem em `<picture>` com `srcset`/`sizes` e mantém a `<img>` original como fallback; sem elas nada muda. O `og:image` continua apontando para o original. O Pillow é só da ferramenta: o build segue sem dependências, e o CI não precisa dele. O `build.py` também grava `width` e `height` em toda imagem local PNG/JPEG/GIF, lendo o cabeçalho do arquivo, para evitar salto de layout.
 
 Trechos de código cercados por crases triplas são ignorados pela coleta da galeria. Uma referência de imagem escrita dentro de um bloco de código, portanto, aparece como código e não é adicionada à página Artes.
 

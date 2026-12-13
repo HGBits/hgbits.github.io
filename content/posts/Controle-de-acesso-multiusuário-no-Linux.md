@@ -7,7 +7,7 @@ authorship: ai-assisted
 categories: Artigos
 ---
 
-![Capa do Post](assets/Cyberpunk-Linux-Security-Isolation.png)
+![Capa do Post](assets/capas/Cyberpunk-Linux-Security-Isolation.png)
 
 # Controle de acesso e segurança multiusuário no Linux
 

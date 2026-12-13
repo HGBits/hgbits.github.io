@@ -8,7 +8,7 @@ authorship: human
 categories: Artigos
 ---
 
-![Capa do Post](assets/Promessas-e-Contratos.png)
+![Capa do Post](assets/capas/Promessas-e-Contratos.png)
 
 Qual é a importância delas? e as consequências de não se cumprir promessas?
 

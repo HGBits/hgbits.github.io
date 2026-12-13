@@ -7,7 +7,7 @@ authorship: human
 categories: Poesia
 ---
 
-![Capa do Post](assets/O-amor-não-vivido.jpg)
+![Capa do Post](assets/capas/O-amor-não-vivido.jpg)
 
 Eu escrevi essa pequena poesia há muito tempo, nunca tive coragem de mostrar ela para a garota que gostava na época, sempre tive um pouco de receio quando o assunto é relações amorosas, aqueles que me conhecem pela internet só vem algumas partes: O Vagabundo, O Altruísta, O Sonhador, O Gamedev e O Hacker.
 

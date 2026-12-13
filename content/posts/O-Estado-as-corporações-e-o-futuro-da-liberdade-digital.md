@@ -7,7 +7,7 @@ authorship: ai-assisted
 categories: Artigos
 ---
 
-![Capa do Post](assets/O-Estado-e-o-Futuro-da-Liberdade-Digital.png)
+![Capa do Post](assets/capas/O-Estado-e-o-Futuro-da-Liberdade-Digital.png)
 
 Existe uma contradição interessante na forma como o mundo moderno enxerga a segurança digital: quanto mais dependemos da tecnologia para exercer nossas liberdades, mais essas mesmas tecnologias se tornam instrumentos de controle.
 

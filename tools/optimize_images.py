@@ -8,7 +8,7 @@ Uso (ferramenta de desenvolvimento, NÃO roda no CI e NÃO é dependência do bu
     pip install pillow        # ou: sudo pacman -S python-pillow
     python tools/optimize_images.py
 
-Para cada assets/<nome>.(png|jpg|jpeg) cria assets/web/<nome>-<largura>.webp nas
+Para cada imagem em assets/ e assets/capas/ cria assets/web/<nome>-<largura>.webp nas
 larguras de WIDTHS (nunca amplia a imagem). O build.py detecta esses arquivos e
 passa a emitir <picture> com srcset; os originais continuam sendo o fallback e o
 og:image. Sem rodar este script o site continua funcionando igual (só mais pesado).
@@ -34,7 +34,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     seen = {}
     before = after = made = 0
-    for src in sorted(p for p in ASSETS.iterdir() if p.is_file() and p.suffix.lower() in EXTS):
+    for src in sorted(p for folder in (ASSETS, ASSETS / "capas") for p in folder.iterdir() if p.is_file() and p.suffix.lower() in EXTS):
         if src.stem in seen:
             sys.exit(f"colisão de nome: {src.name} e {seen[src.stem]} (mesmo nome sem extensão)")
         seen[src.stem] = src.name

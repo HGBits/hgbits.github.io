@@ -8,7 +8,7 @@ authorship: human
 categories: Artigos, Guias
 ---
 
-![Capa do Post](assets/Além-do-Consenso.png)
+![Capa do Post](assets/capas/Além-do-Consenso.png)
 
 [[TOC]]
 

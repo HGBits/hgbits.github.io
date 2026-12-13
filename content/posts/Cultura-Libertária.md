@@ -8,7 +8,7 @@ authorship: human
 categories: Artigos
 ---
 
-![Capa do Post](assets/Ancapistão-Question.png)
+![Capa do Post](assets/capas/Ancapistão-Question.png)
 
 [[TOC]]
 ## O problema do gradualismo

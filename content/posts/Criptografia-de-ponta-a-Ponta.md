@@ -7,7 +7,7 @@ authorship: ai-generated
 categories: Notícias
 ---
 
-![Capa do Post](assets/Criptografia-de-ponta-a-Ponta.png)
+![Capa do Post](assets/capas/Criptografia-de-ponta-a-Ponta.png)
 
 # Criptografia de ponta a ponta está ameaçada?
 

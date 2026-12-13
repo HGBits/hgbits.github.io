@@ -8,7 +8,7 @@ categories: Artigos
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 
-![Capa do Post](assets/Zkann.png)
+![Capa do Post](assets/capas/Zkann.png)
 
 # ZKANN: Uma Possível Solução para o Problema de Conteúdos Nocivos
 ### 1 de janeiro de 2020

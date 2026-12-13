@@ -9,7 +9,7 @@ development: true
 categories: Artigos
 ---
 
-![Capa do Post](assets/O-Preço-do-Progresso.png)
+![Capa do Post](assets/capas/O-Preço-do-Progresso.png)
 
 As pessoas não entendem o que o desenvolvimento tecnológico ele realmente implica.
 

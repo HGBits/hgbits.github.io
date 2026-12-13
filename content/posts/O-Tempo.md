@@ -7,7 +7,7 @@ authorship: human
 categories: Poesia
 ---
 
-![Capa do Post](assets/O-Tempo-Passa.png) 
+![Capa do Post](assets/capas/O-Tempo-Passa.png) 
 
 O Tempo passa e eu passo a ver a vida com outros olhos,
 Eu sei que as coisas jamais serão como antes,

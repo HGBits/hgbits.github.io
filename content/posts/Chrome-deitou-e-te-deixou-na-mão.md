@@ -8,7 +8,7 @@ authorship: ai-assisted
 categories: Notícias
 ---
 
-![Capa do Post](assets/Chrome’s-Malicious-Extension-Warning.png)
+![Capa do Post](assets/capas/Chrome’s-Malicious-Extension-Warning.png)
 
 ### Como funcionava o golpe das extensões falsas?
 

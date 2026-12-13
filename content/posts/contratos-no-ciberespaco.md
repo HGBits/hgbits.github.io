@@ -8,7 +8,7 @@ categories: Artigos
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 
-![Capa do Post](assets/Contratos-no-Ciberespaço.png)
+![Capa do Post](assets/capas/Contratos-no-Ciberespaço.png)
 
 # Contratos no Ciberespaço 
 ### 4 de Maio de 2000

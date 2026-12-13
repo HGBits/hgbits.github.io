@@ -7,7 +7,7 @@ authorship: human
 categories: Poesia
 ---
 
-![Capa do Post](assets/Oque-é-amar-alguém.jpg)
+![Capa do Post](assets/capas/Oque-é-amar-alguém.jpg)
 
 - O que é o amar alguém?
 O verdadeiro amor é aquele que deseja o melhor para outro mesmo que não seja consigo.

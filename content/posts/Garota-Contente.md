@@ -7,7 +7,7 @@ authorship: human
 categories: Poesia
 ---
 
-![Capa do Post](assets/Garota-Contente.jpg)
+![Capa do Post](assets/capas/Garota-Contente.jpg)
 
 Ah a garota e seu sorriso de encher o coração,
 no qual eu verdadeiramente creio em sua inocência ante a um mundo corrompido.

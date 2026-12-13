@@ -145,7 +145,7 @@ Atenção:
 
 ## 7. Imagens, links e licenças
 
-- Preserve a imagem de capa existente, identificada normalmente por `![Capa do Post](assets/...)`.
+- Preserve a imagem de capa existente, identificada normalmente por `![Capa do Post](assets/capas/...)`.
 - Não invente nomes ou caminhos de imagens. Confirme que o arquivo existe antes de adicionar ou trocar uma referência.
 - Escreva texto alternativo descritivo e fiel à imagem; não use o alt para inserir opinião ou palavras-chave.
 - Não substitua imagens autorais por imagens externas sem autorização.

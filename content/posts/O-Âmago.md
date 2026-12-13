@@ -8,7 +8,7 @@ authorship: ai-assisted
 categories: Poesia
 ---
 
-![Capa do Post](assets/O-Âmago.jpg)
+![Capa do Post](assets/capas/O-Âmago.jpg)
 
 Eu nasci do nada para o nada, eu sou o âmago de um ser,
 sou parte da essência da morte, já fui chamada por muitos nomes.

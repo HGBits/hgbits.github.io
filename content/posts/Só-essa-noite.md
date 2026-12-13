@@ -9,7 +9,7 @@ authorship: human
 categories: Poesia
 ---
 
-![Capa do Post](assets/Só-essa-noite.jpg)
+![Capa do Post](assets/capas/Só-essa-noite.jpg)
 
 Só essa noite durma comigo,
 Só essa noite me deixe ser raposa em busca de uma presa,

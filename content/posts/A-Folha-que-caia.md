@@ -7,7 +7,7 @@ authorship: human
 categories: Poesia
 ---
 
-![Capa do Post](assets/A-Folha-que-caia.png)
+![Capa do Post](assets/capas/A-Folha-que-caia.png)
 
 A folha que caia e era carregada pela noite ventosa, vôo para longe e levou meu amor junto.
 A folha que me fez sentir leve e solto já não está mais aqui,

@@ -39,7 +39,7 @@ Não invente características visuais da fursona nem um guia de marca que não e
 - Prefira WebP ou JPEG para imagens fotográficas e ilustrações opacas quando a qualidade e o suporte forem adequados. Use PNG quando transparência ou características sem perda forem necessárias. Não converta automaticamente todos os arquivos para um único formato.
 - Otimize o peso sem degradar perceptivelmente a imagem. Compare o resultado visual após a compressão.
 - Antes de remover, mover ou renomear um arquivo, procure todas as referências no repositório. Atualize cada referência afetada e confirme que os caminhos continuam válidos.
-- Nos posts, use caminhos relativos à raiz do projeto, por exemplo `assets/nome-da-capa.webp`. Não acrescente `../` por conta própria em referências de posts: o gerador ajusta os caminhos para as páginas em `posts/`.
+- Nos posts, use caminhos relativos à raiz do projeto: capas em `assets/capas/nome-da-capa.webp` e demais imagens em `assets/nome-da-imagem.webp`. Não acrescente `../` por conta própria em referências de posts: o gerador ajusta os caminhos para as páginas em `posts/`.
 - Use texto alternativo útil e conciso, descrevendo o que a imagem comunica. Não use o alt como lugar para palavras-chave, créditos extensos ou texto promocional.
 - Se uma legenda ou crédito for necessário, siga a sintaxe e as regras documentadas no `README.md`. Não confunda legenda com identificação de licença.
 

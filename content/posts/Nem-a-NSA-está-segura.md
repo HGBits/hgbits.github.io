@@ -7,7 +7,7 @@ authorship: ai-assisted
 categories: Notícias
 ---
 
-![Capa do Post](assets/NEM-A-NSA-ESTÁ-SEGURA.png)
+![Capa do Post](assets/capas/NEM-A-NSA-ESTÁ-SEGURA.png)
 
 Existe uma certa ingenuidade na forma como as pessoas enxergam segurança digital. Alguns sistemas ganham uma reputação tão grande que passam a ser tratados como se fossem impossíveis de comprometer. Tor, criptografia, redes de inteligência, sistemas operacionais e softwares de código aberto. Basta o nome carregar algum peso técnico para muita gente assumir que está tudo resolvido.
 

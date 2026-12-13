@@ -9,7 +9,7 @@ development:
 categories: Diário
 ---
 
-![Capa do Post](assets/Oculto.png)
+![Capa do Post](assets/capas/Oculto.png)
 
 Em meus sentimentos, entre as minhas incertezas eu sei que para algumas pessoas eu não fui um bom amigo, um bom colega, alguém que se importasse. Eu Falhei de diversas formas com as pessoas.
 

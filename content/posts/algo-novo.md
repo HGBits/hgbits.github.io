@@ -8,7 +8,7 @@ authorship: human
 categories: Diário
 ---
 
-![Capa do Post](assets/algo-novo.jpg)
+![Capa do Post](assets/capas/algo-novo.jpg)
 
 Caro diário, eu venho aqui contá-lo algo novo.
 estou animado com meus esforços, cada um dos meus projetos de software está seguindo seu próprio ritmo.

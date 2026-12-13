@@ -9,7 +9,7 @@ categories: Artigos
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 
-![Capa do Post](assets/Radicais-na-Web.png)
+![Capa do Post](assets/capas/Radicais-na-Web.png)
 
 # Radicais na Web
 ### 2 de Janeiro de 2000

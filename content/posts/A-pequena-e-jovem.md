@@ -7,7 +7,7 @@ authorship: human
 categories: Poesia
 ---
 
-![Capa do Post](assets/A-pequena-e-jovem.png)
+![Capa do Post](assets/capas/A-pequena-e-jovem.png)
 
 A dura realidade na qual me encontrei enquanto pensava nela, engraçado que se ela chegasse a saber da existência desse blog agora ela sequer saberia que era para ela, ela talvez nunca tenha pensado na possibilidade de eu gostar dela. melhor assim...
 

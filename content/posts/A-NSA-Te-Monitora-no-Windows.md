@@ -8,7 +8,7 @@ updated:
 authorship: human
 ---
 
-![Capa do Post](assets/A-NSA-Te-Monitora-no-Windows.png)
+![Capa do Post](assets/capas/A-NSA-Te-Monitora-no-Windows.png)
 
 # A NSA Te Monitora no Windows. No Linux, Você Monitora a NSA
 

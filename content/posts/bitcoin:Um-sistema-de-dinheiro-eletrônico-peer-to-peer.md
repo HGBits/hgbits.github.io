@@ -8,7 +8,7 @@ categories: Artigos
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 
-![Capa do Post](assets/Bitcoin-Peer-to-Peer.jpeg)
+![Capa do Post](assets/capas/Bitcoin-Peer-to-Peer.jpeg)
 
 # Bitcoin: Um sistema de dinheiro eletrônico peer-to-peer
 ### 31 de outubro de 2008

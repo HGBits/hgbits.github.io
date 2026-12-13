@@ -7,7 +7,7 @@ authorship: ai-assisted
 categories: Notícias
 ---
 
-![Capa do Post](assets/Dispositivos-Inteligentes.png)
+![Capa do Post](assets/capas/Dispositivos-Inteligentes.png)
 
 # Por que os dispositivos inteligentes podem ser perigosos?
 

@@ -8,7 +8,7 @@ authorship: human
 categories: Artigos
 ---
 
-![Capa do Post](assets/Amor-Artificial.png)
+![Capa do Post](assets/capas/Amor-Artificial.png)
 
 ### Subseção
 "Há quem defenda que o ser humano é por natureza um ser social. Outros sustentam que o ser humano é por natureza anti-social." (Renzo Novatore)

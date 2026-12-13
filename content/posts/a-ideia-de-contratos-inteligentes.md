@@ -8,7 +8,7 @@ categories: Artigos
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 
-![Capa do Post](assets/Contratos-Inteligentes.jpeg)
+![Capa do Post](assets/capas/Contratos-Inteligentes.jpeg)
 
 # A ideia de Contratos Inteligentes
 ### 1 de Janeiro de 1997

@@ -8,7 +8,7 @@ authorship: human
 categories: Diário
 ---
 
-![Capa do Post](assets/O-Calor-que-Ficou.png)
+![Capa do Post](assets/capas/O-Calor-que-Ficou.png)
 
 Sua pele negra, seu olhos cintilantes.
 Sua mão sobre a minha e seus cabelos negros e macios.

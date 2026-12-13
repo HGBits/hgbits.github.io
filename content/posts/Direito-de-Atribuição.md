@@ -9,7 +9,7 @@ authorship: ai-assisted
 categories: Artigos
 ---
 
-![Capa do Post](assets/Direito-de-Atribuição-Existe.png)
+![Capa do Post](assets/capas/Direito-de-Atribuição-Existe.png)
 
 # Preview introdutória
 [[TOC]]

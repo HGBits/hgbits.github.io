@@ -9,7 +9,7 @@ authorship: human
 categories: Música
 ---
 
-![Capa do Post](assets/Morena-Amada.png)
+![Capa do Post](assets/capas/Morena-Amada.png)
 
 # Morena amada me faça esquecer
 

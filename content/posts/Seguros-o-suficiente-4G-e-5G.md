@@ -7,7 +7,7 @@ authorship: ai-assisted
 categories: Notícias
 ---
 
-![Capa do Post](assets/Segurança-4G-e-5G.png)
+![Capa do Post](assets/capas/Segurança-4G-e-5G.png)
 
 # 4G e 5G são seguros o suficiente?
 

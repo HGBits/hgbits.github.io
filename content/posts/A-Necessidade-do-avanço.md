@@ -8,7 +8,7 @@ authorship: ai-generated
 categories: Artigos
 ---
 
-![Capa do Post](assets/A-Necessidade-do-Avanço.png)
+![Capa do Post](assets/capas/A-Necessidade-do-Avanço.png)
 
 Nós não estamos aqui para repetir formulas antigas. Estamos aqui porque entendemos uma verdade simples e brutal: O que não é necessário morre.
 idéias, sistemas, governos, crenças -- tudo que não responde à necessidade real das pessoas é apenas ruído, papel desperdiçado, código inútil.

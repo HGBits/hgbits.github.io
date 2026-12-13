@@ -7,7 +7,7 @@ authorship: human
 categories: Poesia
 ---
 
-![Capa do Post](assets/Garota-da-Noite.png)
+![Capa do Post](assets/capas/Garota-da-Noite.png)
 
 Linda é a noite nesta cidade, ela me lembra a você.
 imagino como seria eu e você nesta praia juntos sobre a luz do luar.. eu te vejo em minha mente andando sobre a areia enquanto sorrir.

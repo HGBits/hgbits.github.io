@@ -9,7 +9,7 @@ authorship: ai-assisted
 development: true
 ---
 
-![Capa do Post](assets/Surveillance-and-Privacy.png)
+![Capa do Post](assets/capas/Surveillance-and-Privacy.png)
 
 ## Introdução
 

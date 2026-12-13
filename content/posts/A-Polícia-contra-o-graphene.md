@@ -7,7 +7,7 @@ authorship: ai-assisted
 categories: Notícias
 ---
 
-![Capa do Post](assets/GrapheneOS-vs-Border-Surveillance.png)
+![Capa do Post](assets/capas/GrapheneOS-vs-Border-Surveillance.png)
 
 Imagine comprar um celular, armazenar nele suas conversas, fotografias, documentos, senhas e informações pessoais e, quando uma autoridade exigir acesso ao aparelho, simplesmente decidir que ninguém terá acesso àquilo.
 

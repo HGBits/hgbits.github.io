@@ -8,7 +8,7 @@ authorship: human
 categories: Poesia
 ---
 
-![Capa do Post](assets/Sabor-Amargo.png)
+![Capa do Post](assets/capas/Sabor-Amargo.png)
 
 O sabor amargo que ela deixou em mim jamais irei esquecer, ela sentada observando as estrelas e eu ao seu lado
 ela cruzava as mãos com as minhas e eu fechava os olhos.. a amando sem pensar muito sobre.

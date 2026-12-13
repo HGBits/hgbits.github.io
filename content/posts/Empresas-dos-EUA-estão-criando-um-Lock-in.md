@@ -8,7 +8,7 @@ authorship: ai-assisted
 categories: Notícias
 ---
 
-![Capa do Post](assets/Empresas-dos-EUA-estão-criando-um-Lock-in.png)
+![Capa do Post](assets/capas/Empresas-dos-EUA-estão-criando-um-Lock-in.png)
 
 # Empresas dos EUA estão criando um Lock-in
 

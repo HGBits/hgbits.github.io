@@ -93,9 +93,9 @@ WEBP_WIDTHS = (320, 640, 1200)
 
 def webp_source(src, root, sizes):
     """<source> WebP com srcset se existirem variantes em assets/web/ para a imagem
-    local `src` (assets/<nome>.ext). Sem variantes devolve \"\" e a <img> segue sozinha."""
+    local `src` (assets/<nome>.ext ou assets/capas/<nome>.ext). Sem variantes devolve \"\" e a <img> segue sozinha."""
     key = asset_key(src)
-    if key is None or posixpath.dirname(key) != "assets":
+    if key is None or posixpath.dirname(key) not in ("assets", "assets/capas"):
         return ""
     stem = posixpath.splitext(posixpath.basename(key))[0]
     found = [(w, f"assets/web/{stem}-{w}.webp") for w in WEBP_WIDTHS

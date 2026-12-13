@@ -8,7 +8,7 @@ authorship: human
 categories: Diário
 ---
 
-![Capa do Post](assets/Descoberta.png)
+![Capa do Post](assets/capas/Descoberta.png)
 
 Em algum momento da vida todos nós vamos chegar inevitávlemente a conclusões sobre nós mesmos, eu cheguei na conclusão de que a natureza pessoal de alguém é imutável quanto a aspectos singulares e extremamente flexíveis em outros, falo isso por conta própria. Eu mudei muito nos últimos anos, tenho opiniões hoje diferentes das do passado mas, igualmente imutáveis em certos sentidos.
 

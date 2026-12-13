@@ -8,7 +8,7 @@ categories: Artigos
 ---
 > **Estou repostando esse artigo com a autorização dos Cypherpunks BR**
 
-![Capa do Post](assets/Declaração-do-ciberespaço.png)
+![Capa do Post](assets/capas/Declaração-do-ciberespaço.png)
 
 # Uma declaração da independência do ciberespaço
 ### 8 de Fevereiro de 1996

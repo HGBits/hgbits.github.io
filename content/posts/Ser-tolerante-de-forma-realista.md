@@ -8,7 +8,7 @@ authorship: human
 categories: Artigos
 ---
 
-![Capa do Post](assets/Tolerância-Realista.png)
+![Capa do Post](assets/capas/Tolerância-Realista.png)
 
 [[TOC]]
 ## Introdução
