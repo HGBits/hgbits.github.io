@@ -1446,12 +1446,6 @@ def main():
     # ---------- 404.html (GitHub Pages serve este arquivo em URLs inexistentes) ----------
     # ROOT="/" porque a página é servida em qualquer caminho.
     not_found_body = '''    <section class="notfound" aria-labelledby="notfound-title">
-      <div class="notfound-art">
-        <picture>
-          <source type="image/webp" srcset="/assets/web/Bytes-404-320.webp 320w, /assets/web/Bytes-404-640.webp 640w, /assets/web/Bytes-404-1060.webp 1060w" sizes="(min-width: 860px) 520px, 90vw">
-          <img src="/assets/Bytes-404.png" alt="Bytes, a fursona do autor, de capuz preto e amarelo e fones de ouvido, sentado com o rosto apoiado na mão, entediado" width="1060" height="805" decoding="async">
-        </picture>
-      </div>
       <div class="notfound-copy">
         <p class="notfound-bubble"><b>Ops...</b> Parece que você se perdeu por aqui.</p>
         <p class="notfound-code" data-text="404">404</p>
@@ -1463,6 +1457,17 @@ def main():
         </p>
         <p class="colophon">Ou <a href="/index.html#busca">busque um post</a> pelo título ou pela tag.</p>
       </div>
+      <div class="notfound-art">
+        <picture>
+          <source type="image/webp" srcset="/assets/web/Bytes-404-320.webp 320w, /assets/web/Bytes-404-640.webp 640w, /assets/web/Bytes-404-1060.webp 1060w" sizes="(min-width: 860px) 54vw, 100vw">
+          <img src="/assets/Bytes-404.png" alt="Bytes, a fursona do autor, de capuz preto e amarelo e fones de ouvido, sentado com o rosto apoiado na mão, entediado" width="1060" height="805" decoding="async">
+        </picture>
+      </div>
+      <picture class="notfound-mini">
+        <source type="image/webp" srcset="/assets/web/Bytes-404-mini-320.webp">
+        <img src="/assets/Bytes-404-mini.png" alt="" width="426" height="172" loading="lazy" decoding="async">
+      </picture>
+      <div class="notfound-ground" aria-hidden="true"></div>
     </section>'''
     (OUT_DIR / "404.html").write_text(render(
         TEMPLATE,
