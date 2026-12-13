@@ -637,7 +637,7 @@ def build_sitemap(posts, tag_map, category_map):
         return ""
     newest = max((mod(p) for p in posts), default="")
     urls = [(f"{SITE_URL}/", newest), (f"{SITE_URL}/artes.html", newest),
-            (f"{SITE_URL}/arquivo.html", newest),
+            (f"{SITE_URL}/wallpapers.html", ""), (f"{SITE_URL}/arquivo.html", newest),
             (f"{SITE_URL}/configuracoes.html", ""),
             (f"{SITE_URL}/sobre.html", ""), (f"{SITE_URL}/termos.html", ""),
             (f"{SITE_URL}/privacidade.html", "")]
@@ -1058,6 +1058,48 @@ def main():
     )
     (OUT_DIR / "artes.html").write_text(artes_html, encoding="utf-8")
 
+    # ---------- wallpapers ----------
+    wallpaper_files = sorted(
+        path for path in (ROOT_DIR / "assets" / "wallpapers").iterdir()
+        if path.is_file() and path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+    ) if (ROOT_DIR / "assets" / "wallpapers").is_dir() else []
+    wallpaper_items = []
+    for index, path in enumerate(wallpaper_files, 1):
+        src = f"assets/wallpapers/{path.name}"
+        src_r = html.escape(src, quote=True)
+        name = f"Wallpaper {index:02d}"
+        size = image_size(src)
+        resolution = f"{size[0]} × {size[1]}" if size else "imagem original"
+        wallpaper_items.append(f\'''      <figure class="wallpaper-card">
+        <a class="wallpaper-preview" href="{src_r}" target="_blank" rel="noopener">
+          <img src="{src_r}" alt="{name}"{img_attrs(src)} loading="lazy">
+        </a>
+        <figcaption>
+          <span class="wallpaper-name">{name}</span>
+          <span class="wallpaper-resolution">{resolution}</span>
+          <a class="wallpaper-download" href="{src_r}" download>baixar <span aria-hidden="true">↓</span></a>
+        </figcaption>
+      </figure>\''')
+
+    wallpapers_body = f\'''    <article class="wallpapers-page">
+      <h1>wallpapers</h1>
+      <p class="tagline">Imagens para levar um pouco do Entre Bytes para a sua área de trabalho.</p>
+      <div class="wallpapers-grid">
+{chr(10).join(wallpaper_items) if wallpaper_items else "        <p>Nenhum wallpaper publicado ainda.</p>"}
+      </div>
+    </article>\'''
+
+    wallpapers_html = render(
+        TEMPLATE,
+        TITLE="wallpapers :: Entre Bytes",
+        DESCRIPTION="Wallpapers originais do Entre Bytes para desktop e dispositivos.",
+        HEAD_EXTRA=head_extra(f"{SITE_URL}/wallpapers.html", "website", "wallpapers", "Wallpapers do Entre Bytes."),
+        YEAR=str(datetime.now().year),
+        ROOT="",
+        BODY=wallpapers_body,
+    )
+    (OUT_DIR / "wallpapers.html").write_text(wallpapers_html, encoding="utf-8")
+
     # ---------- arquivo.html (todos os posts por ano e mês) ----------
     arquivo_body = f'''    <article class="article-wrap">
       <h1>arquivo</h1>
@@ -1428,7 +1470,7 @@ def main():
     copy_public_files()
 
     print(f"OK: {len(posts)} posts, {len(tag_map)} tags, {len(category_map)} categorias, index.html, sobre.html, termos.html, privacidade.html, "
-          f"artes.html, arquivo.html, {len(tag_map)} páginas de tag, {len(category_map)} páginas de categoria, feed.xml e sitemap.xml gerados.")
+          f"artes.html, wallpapers.html, arquivo.html, {len(tag_map)} páginas de tag, {len(category_map)} páginas de categoria, feed.xml e sitemap.xml gerados.")
 
 if __name__ == "__main__":
     main()
