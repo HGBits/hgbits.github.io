@@ -5,6 +5,7 @@ tags: Linux, Windows, NSA, Privacidade, Vigilância, Segurança Digital, Snowden
 categories: Artigos
 description: Uma análise sobre Linux, Windows, vigilância digital, compartimentalização e soberania tecnológica.
 updated:
+development: true
 authorship: human
 ---
 
