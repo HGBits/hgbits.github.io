@@ -8,7 +8,7 @@ authorship: ai-assisted
 categories: Poesia
 ---
 
-![Capa do Post](assets/A-Intensidade-da-Raposa.png)
+![Capa do Post](assets/capas/A-Intensidade-da-Raposa.png)
 
 Quero estar perto delas,
 perto o bastante para que meus olhos
