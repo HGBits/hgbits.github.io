@@ -378,7 +378,7 @@ Além das páginas individuais e da página inicial, o gerador cria:
 - páginas em `categorias/`: uma página para cada categoria;
 - `feed.xml`: feed RSS;
 - `sitemap.xml`: mapa do site;
-- `404.html`: página de erro servida pelo GitHub Pages, com o Bytes (`assets/Bytes-404.png`, variantes em `assets/web/Bytes-404-*.webp`), "404" com glitch em CSS, mensagem e botões em HTML puro (sem JS); o corpo fica em `not_found_body`, no `build.py`, e os estilos em `.notfound` no `css/style.css`;
+- `404.html`: página de erro servida pelo GitHub Pages, em largura total, com o Bytes (`assets/Bytes-404.png`), o mini Bytes (`assets/Bytes-404-mini.png`), variantes em `assets/web/Bytes-404*.webp`, faixa de chão em CSS e "404" com glitch em CSS puro (sem JS); o corpo fica em `not_found_body`, no `build.py`, e os estilos em `.notfound` no `css/style.css`;
 - `robots.txt`: libera o site, aponta o sitemap e bloqueia `/restricted/` para buscadores (os fragmentos 18+ continuam públicos; isso só evita que sejam indexados).
 
 A publicação no GitHub Pages é feita pelo workflow em `.github/workflows/build.yml`.
