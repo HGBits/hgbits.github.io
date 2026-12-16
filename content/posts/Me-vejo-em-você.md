@@ -7,7 +7,7 @@ authorship: human
 categories: Poesia
 ---
 
-![Capa do Post](assets/capas/Me-vejo-em.png)
+![Capa do Post](assets/capas/Me-vejo-em-você.png)
 
 Eu me vejo em você nas suas loucuras, seus devaneios sinceros e nada meticulosos,
 eu me vejo em sua flor da pele, nos seus dias tristes.

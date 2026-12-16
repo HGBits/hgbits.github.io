@@ -7,7 +7,7 @@ authorship: human
 categories: Poesia
 ---
 
-![Capa do Post](assets/capas/Meu-caro-amigo-o-meu-coração-gélido.jpg)
+![Capa do Post](assets/capas/Meu-caro-amigo-o-meu-coração-gélido.png)
 
 Morrendo de emoção entre verdades internas e mentiras exteriores.
 

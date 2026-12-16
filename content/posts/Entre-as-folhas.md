@@ -8,7 +8,7 @@ authorship: ai-assisted
 categories: Poesia
 ---
 
-![Capa do Post](assets/capas/Entre-as-folhas.jpg)
+![Capa do Post](assets/capas/Entre-as-folhas.png)
 
 Era o meu dia, o dia de morder, o dia em que os olhos da lebre se encheram de lágrimas
 eu pude sentir seu sangue escorrendo entre os meus dentes.

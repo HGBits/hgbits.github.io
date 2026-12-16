@@ -7,7 +7,7 @@ authorship: human
 categories: Poesia
 ---
 
-![Capa do Post](assets/capas/Eu-e-Ela.jpg)
+![Capa do Post](assets/capas/Eu-e-Ela.png)
 
 Outro dia, uma outra garota, essa era da minha infância uma ótima recordação, tenho boas memórias com ela.
 
