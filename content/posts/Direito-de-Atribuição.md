@@ -85,12 +85,12 @@ A internet sofre mudanças mais radicais em ordens de grandeza de magnitude do q
 A IA foi o último prego no caixão da falsa ideia de "Direito Autoral" na perspectiva tradicional.
 TODA A INTERNET, cada livro, cada música, artes, jornais e mensagens, foram usados para treinar os modelos de IA. se você ainda se importa com direitos autorais então neste momento deveria está processando cada modelo de IA mas, sabemos que não irá fazer isso, pare de tratar bens imateriais como propriedade e aceite que isso tudo desde o começo sempre foi uma mentira, te venderam um história para crianças dormirem como se fosse um exemplo do mundo real.
 
-Não existe propriedade sobre ideias, artes, textos e muito menos sobre mecânicas de jogos ou processos de produção, se algoo existe e é de amplo conhecimento será copiado, a única forma de garantir o contrário é com a cooperação dos participantes para manter a confidêncialidade.
+Não existe propriedade sobre ideias, artes, textos e muito menos sobre mecânicas de jogos ou processos de produção, se algo existe e é de amplo conhecimento será copiado, a única forma de garantir o contrário é com a cooperação dos participantes para manter a confidêncialidade.
 
 ### A Originalidade e a Inspiração de IA
 "Se uma criação pode ser utilizada para produzir outras criações sem reproduzir necessariamente sua expressão original, onde termina a influência intelectual e começa a reprodução protegida?"
 
-A IA é como um um programador ou mesmo um escritor no início da carreira, bons escritores foram um dia bons leitores, bons programadores aprenderam olhando o código dos outros e criando seus primeiros scripts, a diferença é a escala e a quantidade de "aprendizados" que ela foi capaz de assimilar em múltiplas áreas a um nível ridículamente alto.
+A IA é como um programador ou mesmo um escritor no início da carreira, bons escritores foram um dia bons leitores, bons programadores aprenderam olhando o código dos outros e criando seus primeiros scripts, a diferença é a escala e a quantidade de "aprendizados" que ela foi capaz de assimilar em múltiplas áreas a um nível ridículamente alto.
 
 ### Aprendizado a partir de obras existentes.
 
@@ -111,8 +111,7 @@ mas, nada lhe impede de modificar o cliente pelo qual acessa o serviço em nuvem
 ## Como isso impacta em uma sociedade de Leis Privadas?
 Numa sociedade de leis privadas você pode ter sistemas de leis que possuem um instrumento similar ao de direitos autorais atual mas, não sendo universal. aplicável somente a aqueles que pertencem a aquele sistema juridíco. não existe nenhuma garantia em um mundo Libertário que essa será a regra pelo contrário tende a ser uma exceção. A Liberdade é muito mais lucrativa.
 
-"no mundo que vivemos hoje e para aquele que ainda surgirá essa distinção é a diferença entre li
-dar com a resposabilidade de ser livre e esperar que outros esperem no final da corrida." voltando a essa ideia, vamos explicar para aonde exatamente ela nos leva. existem duas grandes situações.
+"no mundo que vivemos hoje e para aquele que ainda surgirá essa distinção é a diferença entre lidar com a resposabilidade de ser livre e esperar que outros esperem no final da corrida." voltando a essa ideia, vamos explicar para aonde exatamente ela nos leva. existem duas grandes situações.
 
 ### As empresas não conseguiam impedir a concorrência
 
